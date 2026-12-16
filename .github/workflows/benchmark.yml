@@ -1,0 +1,61 @@
+name: Controlled digital benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      trial:
+        description: Choose a development smoke check or the frozen evaluation
+        type: choice
+        required: true
+        options: [development, evaluation]
+        default: development
+permissions:
+  contents: read
+jobs:
+  dsp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Ubuntu GNU Radio package
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y gnuradio=3.10.9.2-1.1ubuntu2 python3-numpy python3-pytest
+          /usr/bin/python3 -c 'from gnuradio import gr,fft,blocks; print(gr.version())'
+      - name: Compile the pinned Monas DSP example
+        run: bash bench/build-monas.sh "$RUNNER_TEMP/monas"
+      - name: Test and evaluate one core
+        env:
+          TRIAL: ${{ inputs.trial }}
+        run: |
+          export MONAS_BIN="$RUNNER_TEMP/monas/target/release/examples/quartzlab"
+          /usr/bin/python3 -m pytest -q
+          mkdir -p work/evidence
+          args=()
+          if [ "$TRIAL" = development ]; then args+=(--dev); fi
+          cpu=$(/usr/bin/python3 -c 'import os; print(min(os.sched_getaffinity(0)))')
+          taskset -c "$cpu" /usr/bin/python3 -m bench.run --external --out work/evidence "${args[@]}"
+          (
+            git rev-parse HEAD
+            git -C "$RUNNER_TEMP/monas" rev-parse HEAD
+            rustc --version
+            cargo --version
+            dpkg-query -W gnuradio python3-numpy
+            /usr/bin/python3 --version
+            lscpu | grep -E 'Model name|Architecture'
+            sha256sum "$MONAS_BIN"
+          ) > work/evidence/versions.txt
+          cat work/evidence/results.json
+      - name: Archive numerical outputs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: quartzlab-evidence
+          path: work/evidence/
+          if-no-files-found: error
+          retention-days: 14

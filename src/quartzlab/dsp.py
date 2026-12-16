@@ -60,7 +60,9 @@ def single_tone(iq, rate):
     x = np.asarray(iq, dtype=np.complex128)
     if x.ndim != 1 or len(x) < 8 or not np.isfinite(x).all() or not 0 < rate < math.inf:
         raise ValueError("invalid pilot")
-    f, a = tone(x, rate, 0.0)
+    lag = len(x) // 2
+    seed = float(np.angle(np.vdot(x[:-lag], x[lag:]))) * rate / (2 * np.pi * lag)
+    f, a = tone(x, rate, seed)
     n = len(x)
     noise = max(0.0, float(np.vdot(x, x).real) - n * abs(a) ** 2) / (n - 1.5)
     if abs(a) ** 2 <= 1e-25 or abs(f) >= 0.5 * rate / n:
