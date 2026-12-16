@@ -64,3 +64,11 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/browser/node_modules" node tests/browser.cjs work/release/QuartzLab-0.1.0-replay.html
           python -m pip install --force-reinstall --no-index --no-deps work/rebuilt/*.whl
           quartzlab replay work/bundles/drift --frame 32 --no-chart
+      - name: Retain only the eight checked files for manual staging
+        if: inputs.mode == 'build'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-release
+          path: work/release/
+          if-no-files-found: error
+          retention-days: 7

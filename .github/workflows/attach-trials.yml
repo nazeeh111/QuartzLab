@@ -1,29 +1,55 @@
-name: Attach verified v0.1.0 numerical archive
-on: workflow_dispatch
-# The owner can attach only the immutable archive of the original experiment
-# to the unpublished v0.1.0 draft at the selected main commit. No checkout,
-# external actions, inputs or tag edits. Existing assets are never replaced.
+name: Stage verified v0.1.0 files
+on:
+  workflow_dispatch:
+    inputs:
+      verified_run:
+        description: Run ID of the successful release build for this main commit
+        type: string
+        required: true
+# Only the repository owner can run the upload on main. This job checks
+# one immutable build, has no checkout and never publishes, edits a tag,
+# or overwrites an existing asset.
 permissions: {}
 jobs:
-  archive:
+  stage:
     if: github.repository == 'nazeeh111/QuartzLab' && github.ref == 'refs/heads/main' && github.actor == 'nazeeh111'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       actions: read
       contents: write
     steps:
-      - name: Verify archive and draft before attaching
+      - name: Match the verified build and the draft to the selected commit
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: nazeeh111/QuartzLab
+          VERIFIED_RUN: ${{ inputs.verified_run }}
         run: |
           set -euo pipefail
-          asset=QuartzLab-0.1.0-trials.zip
-          gh api repos/nazeeh111/QuartzLab/actions/artifacts/16982769724/zip > "$asset"
-          echo "b9653d0456a45e0557e605c48571d6fec96b585645925ccf6f79bd2953bff1c6  $asset" | sha256sum -c -
-          unzip -tq "$asset"
-          test "$(unzip -p "$asset" results.json | sha256sum | cut -d' ' -f1)" = 54de913f65557f76d77a0185d7cf796f10837854d71305a9ae1e6311c762a86b
+          [[ "$VERIFIED_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GH_REPO/actions/runs/$VERIFIED_RUN" > build.json
+          jq -e --arg sha "$GITHUB_SHA" '
+            .head_sha == $sha and .head_branch == "main" and
+            .path == ".github/workflows/check-release.yml" and
+            .conclusion == "success" and .event == "workflow_dispatch"
+          ' build.json
+          gh run download "$VERIFIED_RUN" -n verified-release -D assets
           gh release view v0.1.0 --json isDraft,targetCommitish,tagName,assets > draft.json
-          jq -e --arg sha "$GITHUB_SHA" --arg file "$asset" '.isDraft and (.targetCommitish == $sha) and (.tagName == "v0.1.0") and ([.assets[].name] | index($file) == null)' draft.json
-          gh release upload v0.1.0 "$asset"
+          jq -e --arg sha "$GITHUB_SHA" '.isDraft and (.targetCommitish == $sha) and (.tagName == "v0.1.0")' draft.json
+          cd assets
+          files=(QuartzLab-0.1.0-benchmarks.zip QuartzLab-0.1.0-calibration.md
+                 QuartzLab-0.1.0-replay.html QuartzLab-0.1.0-replays.zip
+                 QuartzLab-0.1.0-trials.zip quartzlab-0.1.0-py3-none-any.whl
+                 quartzlab-0.1.0.tar.gz)
+          sha256sum "${files[@]}" > ../calculated
+          cmp ../calculated SHA256SUMS
+          echo "b9653d0456a45e0557e605c48571d6fec96b585645925ccf6f79bd2953bff1c6  QuartzLab-0.1.0-trials.zip" | sha256sum -c -
+          sha256sum SHA256SUMS
+          for file in "${files[@]}" SHA256SUMS; do
+            digest="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            if jq -e --arg file "$file" '.assets[] | select(.name == $file)' ../draft.json >/dev/null; then
+              jq -e --arg file "$file" --arg digest "$digest" '.assets[] | select(.name == $file) | .digest == $digest and .state == "uploaded"' ../draft.json
+            else
+              gh release upload v0.1.0 "$file"
+            fi
+          done
