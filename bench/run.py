@@ -18,8 +18,9 @@ import time
 import numpy as np
 
 from . import audit
-from .estimators import LOCAL, EXTERNAL, measure
+from .estimators import LOCAL, EXTERNAL, PHASE, measure
 from .signals import create, MONAS, REFERENCE, GNU_RADIO, SEEDS, RATE, SIZE
+from .score import stationary
 from .score import BUDGET_MIB, BUDGET_US, COVERAGE, TARGET, TOLERANCE, multiplier, paired, score
 
 
@@ -58,11 +59,11 @@ def evaluate(folder, method):
 
 
 def run(root, external=False, dev=False):
-    methods = LOCAL + EXTERNAL if external else LOCAL
+    base = LOCAL + EXTERNAL if external else LOCAL
     root.mkdir(parents=True, exist_ok=True)
-    sizes = {"calibration": 192, "synthetic": 320, "licensed": 320}
+    sizes = {"calibration": 640, "synthetic": 480, "licensed": 480}
     if dev:
-        sizes = {"calibration": 32, "dev": 48}
+        sizes = {"practice": 96, "dev": 96}
     if external:
         from gnuradio import gr
 
@@ -94,65 +95,89 @@ def run(root, external=False, dev=False):
         "audit": audit.run(os.environ["MONAS_BIN"] if external else None),
     }
     scales = {}
+    static = {}
+    report["candidates"] = {}
+    comparisons = (2 * len(base) - 2 + len(PHASE)) * (len(sizes) - 1)
     with tempfile.TemporaryDirectory() as d:
         folder = Path(d)
-        for split, n in sizes.items():
-            x, truth = create(split, n)
-            np.save(folder / "frames.npy", x)
-            report["sha256"][split] = hashlib.sha256(x).hexdigest()
-            del x
-            results = {}
-            rows = []
-            trial = {}
-            for method in methods:
-                raw, timing = evaluate(folder, method)
-                if split == "calibration":
-                    scales[method] = multiplier(raw, truth)
-                    print(split, method, "k", round(scales[method], 3), flush=True)
+        for condition in ("independent", "continuous"):
+            for group, n in sizes.items():
+                split = condition + "-" + group
+                candidate = "adaptive" if condition == "independent" else "coherent"
+                methods = base if condition == "independent" else base + PHASE
+                train = group in ("calibration", "practice")
+                x, truth = create(group, n, coherent=condition == "continuous")
+                np.save(folder / "frames.npy", x)
+                report["sha256"][split] = hashlib.sha256(x).hexdigest()
+                del x
+                results = {}
+                rows = []
+                trial = {}
+                for method in methods:
+                    raw, timing = evaluate(folder, method)
+                    if train:
+                        scales[method] = multiplier(raw, truth)
+                        static[method] = multiplier(raw[:, :24], truth[:, :24])
+                        np.savez_compressed(
+                            root / f"{split}-{method}.npz", estimates=raw, truth=truth
+                        )
+                        print(split, method, "k", round(scales[method], 3), flush=True)
+                        continue
+                    values, trial[method] = score(raw, truth, scales[method])
+                    values["stationary"] = stationary(raw, truth, static[method])
+                    results[method] = dict(values, **timing)
+                    print(
+                        split,
+                        method,
+                        "coverage, width, confirmed, CPU us, missed epochs",
+                        *(
+                            round(values[k], 4)
+                            for k in ("coverage", "mean_width_hz", "confirmed_s")
+                        ),
+                        round(timing["cpu_us_per_frame"], 2),
+                        values["unconfirmed"],
+                        flush=True,
+                    )
+                    rows.extend([method, i, *v] for i, v in enumerate(trial[method]))
+                    np.savez_compressed(root / f"{split}-{method}.npz", estimates=raw, truth=truth)
+                if train:
                     continue
-                values, trial[method] = score(raw, truth, scales[method])
-                results[method] = dict(values, **timing)
-                print(
-                    split,
-                    method,
-                    "coverage, width, confirmed, CPU us, missed epochs",
-                    *(round(values[k], 4) for k in ("coverage", "mean_width_hz", "confirmed_s")),
-                    round(timing["cpu_us_per_frame"], 2),
-                    values["unconfirmed"],
-                    flush=True,
-                )
-                rows.extend([method, i, *v] for i, v in enumerate(trial[method]))
-                np.savez_compressed(root / f"{split}-{method}.npz", estimates=raw, truth=truth)
-            if split == "calibration":
-                continue
-            with (root / f"{split}.csv").open("w", newline="") as file:
-                writer = csv.writer(file)
-                writer.writerow(
-                    [
-                        "method",
-                        "trial",
-                        "acquire_s",
-                        "reacquire_s",
-                        "width_start_s",
-                        "width_step_s",
-                        "coverage",
-                        "bias_hz",
-                        "mse_hz2",
-                        "mean_width_hz",
-                    ]
-                )
-                writer.writerows(rows)
-            report["scores"][split] = results
-            report["paired"][split] = {}
-            for m in methods:
-                if m == "adaptive":
-                    continue
-                delta = paired(trial["adaptive"], trial[m], (len(methods) - 1) * (len(sizes) - 1))
-                delta["eligible"] = all(
-                    results[x]["coverage_matched"] and results[x]["within_budget"]
-                    for x in ("adaptive", m)
-                )
-                report["paired"][split][m] = delta
+                with (root / f"{split}.csv").open("w", newline="") as file:
+                    writer = csv.writer(file)
+                    writer.writerow(
+                        [
+                            "method",
+                            "trial",
+                            "acquire_s",
+                            "reacquire_s",
+                            "width_start_s",
+                            "width_step_s",
+                            "coverage",
+                            "bias_hz",
+                            "mse_hz2",
+                            "mean_width_hz",
+                        ]
+                    )
+                    writer.writerows(rows)
+                report["scores"][split] = results
+                report["paired"][split] = {}
+                report["candidates"][split] = candidate
+                for m in methods:
+                    if m == candidate:
+                        continue
+                    delta = paired(trial[candidate], trial[m], comparisons)
+                    delta["eligible"] = all(
+                        results[x]["coverage_matched"] and results[x]["within_budget"]
+                        for x in (candidate, m)
+                    )
+                    ratio = results[candidate]["cpu_us_per_frame"] / results[m]["cpu_us_per_frame"]
+                    delta["cpu_ratio"] = ratio
+                    delta["cpu_close"] = bool(0.8 <= ratio <= 1.25)
+                    delta["coverage_gap"] = abs(
+                        results[candidate]["coverage"] - results[m]["coverage"]
+                    )
+                    delta["eligible"] = delta["eligible"] and delta["coverage_gap"] <= TOLERANCE
+                    report["paired"][split][m] = delta
     (root / "results.json").write_text(
         json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
     )
@@ -160,7 +185,7 @@ def run(root, external=False, dev=False):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--worker", choices=LOCAL + EXTERNAL)
+    p.add_argument("--worker", choices=LOCAL + EXTERNAL + PHASE)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--external", action="store_true")
     p.add_argument("--dev", action="store_true")

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 from bench import audit
-from bench.estimators import LOCAL, measure
+from bench.estimators import LOCAL, PHASE, measure
 from bench.signals import create
 from bench.score import score
 from quartzlab.dsp import single_tone
@@ -26,7 +26,7 @@ def test_future_cannot_change_past():
     x, _ = create("dev", 1)
     y = x.copy()
     y[0, 27:] *= np.exp(0.5j)
-    for m in LOCAL:
+    for m in LOCAL + PHASE:
         np.testing.assert_allclose(measure(x, m)[:, :27], measure(y, m)[:, :27], rtol=0, atol=0)
 
 

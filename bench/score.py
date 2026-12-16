@@ -3,7 +3,7 @@
 import math
 
 import numpy as np
-from .signals import RATE, SIZE, CHANGE, LENGTH
+from .signals import RATE, SIZE, CHANGE
 
 TARGET = 0.22
 COVERAGE = 0.95
@@ -25,6 +25,20 @@ def _first(ok):
     return np.where(pair.any(1), np.argmax(pair, axis=1) + 2, CHANGE + 1)
 
 
+def stationary(output, truth, k):
+    error = output[:, :CHANGE, 0] - truth[:, :CHANGE]
+    radius = output[:, :CHANGE, 1] * k
+    hit = abs(error) <= radius
+    times = _first((radius <= TARGET) & hit)
+    return {
+        "k": k,
+        "coverage": float(hit.mean()),
+        "mean_width_hz": float(radius.mean() * 2),
+        "confirmed_s": float(times.mean() * PERIOD),
+        "unconfirmed": int(sum(times > CHANGE)),
+    }
+
+
 def score(output, truth, k):
     error = output[:, :, 0] - truth
     half = output[:, :, 1] * k
@@ -44,6 +58,7 @@ def score(output, truth, k):
         "rmse_hz": float(np.sqrt(np.mean(error**2))),
         "coverage": float(hit.mean()),
         "missed_coverage": int((~hit).sum()),
+        "coverage_first_epoch": float(hit[:, :CHANGE].mean()),
         "coverage_after_step": float(hit[:, CHANGE : CHANGE + 4].mean()),
         "mean_width_hz": float(2 * half.mean()),
         "width_stop_s": float(stop.mean() * PERIOD),

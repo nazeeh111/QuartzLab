@@ -63,13 +63,16 @@ def _fit(rows, rho: float, common: float, adaptive: bool) -> Fit | None:
             slope = (fsum(ty) - g * mean) / d
             unexplained = max(0.0, residual - slope * slope * d)
             slope_sigma = sqrt(max(1.0, unexplained / (n - 2)) / d)
-            if adaptive and abs(slope) > 2.6 * slope_sigma:
+            if adaptive and abs(slope) > 3.0 * slope_sigma:
                 mode = "linear"
                 mean -= slope * g / w
                 intercept_var += (g / w) ** 2 / d
                 residual, dof = unexplained, n - 2
     chi2 = residual / dof if dof else None
-    inflate = max(1.0, chi2 or 0.0) if adaptive else 1.0
+    # Very short windows have noisy scatter. Inflate for excess above
+    # two standard deviations of a unit reduced chi-square, not every
+    # fluctuation around its null expectation.
+    inflate = max(1.0, chi2 - 2 * sqrt(2 / dof)) if adaptive and dof else 1.0
     kish = fsum(weights) ** 2 / fsum(a * a for a in weights)
     return Fit(
         y0 + mean,

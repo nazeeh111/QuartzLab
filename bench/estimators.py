@@ -6,12 +6,13 @@ import os
 import subprocess
 import numpy as np
 
-from quartzlab import Window
+from quartzlab import CoherentPilot, Window
 from quartzlab.dsp import single_tone
 from .signals import GNU_RADIO, RATE, SIZE, RHO
 
 LOCAL = ("single", "fixed4", "fixed12", "fixed24", "kalman", "discount", "bocpd", "adaptive")
 EXTERNAL = ("monas", "gnu")
+PHASE = ("phase_fixed4", "phase_kalman", "phase_white", "coherent")
 
 
 def front_end(x, method):
@@ -106,6 +107,23 @@ def integrate(pilot, method):
 
 def measure(iq, method):
     out = np.empty((*iq.shape[:2], 2))
+    if method in PHASE:
+        for t, trial in enumerate(iq):
+            pilot = CoherentPilot(
+                RATE,
+                SIZE,
+                rho=RHO if method in ("coherent", "phase_fixed4") else 0,
+                jitter_ratio=0.5,
+                walk_hz=0.025 if method == "phase_kalman" else 0,
+            )
+            for j, frame in enumerate(trial):
+                if method == "phase_fixed4" and j % 4 == 0:
+                    pilot.reset()
+                f = pilot.add(frame, j * SIZE)
+                out[t, j] = (f.hz, f.sigma_hz)
+        if not np.isfinite(out).all() or np.min(out[:, :, 1]) <= 0:
+            raise ArithmeticError("invalid phase estimate")
+        return out
     for i in range(0, len(iq), 4):
         # Batch independent transforms to amortize transport. A frame's
         # estimate uses only that frame and earlier observations in its trial.

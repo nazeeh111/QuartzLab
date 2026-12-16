@@ -49,8 +49,10 @@ jobs:
             dpkg-query -W gnuradio python3-numpy
             /usr/bin/python3 --version
             lscpu | grep -E 'Model name|Architecture'
-            sha256sum "$MONAS_BIN"
+            sha256sum "$MONAS_BIN" | cut -d " " -f1
           ) > work/evidence/versions.txt
+          cat work/evidence/versions.txt
+          sha256sum work/evidence/results.json
           cat work/evidence/results.json
       - name: Archive numerical outputs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

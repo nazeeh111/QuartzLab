@@ -55,7 +55,7 @@ def tone(iq, rate, seed_hz, *, taper=False):
     return float(f * rate / n), complex((x * np.exp((-2j * np.pi * f) * t)).sum())
 
 
-def single_tone(iq, rate):
+def pilot_reading(iq, rate):
     """Unwindowed local MLE for a known near-DC pilot. Caller bounds the pull-in range."""
     x = np.asarray(iq, dtype=np.complex128)
     if x.ndim != 1 or len(x) < 8 or not np.isfinite(x).all() or not 0 < rate < math.inf:
@@ -68,7 +68,11 @@ def single_tone(iq, rate):
     if abs(a) ** 2 <= 1e-25 or abs(f) >= 0.5 * rate / n:
         raise ValueError("unresolved or outside local search")
     sigma = rate / (2 * np.pi) * math.sqrt(6 * noise / (n * (n * n - 1) * abs(a) ** 2))
-    return f, sigma
+    return f, sigma, float(np.angle(a))
+
+
+def single_tone(iq, rate):
+    return pilot_reading(iq, rate)[:2]
 
 
 @dataclass

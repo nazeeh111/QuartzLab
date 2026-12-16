@@ -12,7 +12,13 @@ LENGTH = 48
 CHANGE = LENGTH // 2
 RHO = 0.35
 REF_DIR = Path(__file__).parent / "reference"
-SEEDS = {"dev": 21411, "calibration": 72357, "synthetic": 195035, "licensed": 675147}
+SEEDS = {
+    "dev": 21411,
+    "calibration": 317618,
+    "practice": 72357,
+    "synthetic": 195035,
+    "licensed": 675147,
+}
 REFERENCE = "5cd97d3e883754c7c1d8ba32dbae48573cd059f8"
 MONAS = "8839261f94a1dfcab1a22040f2f8834e980793a5"
 GNU_RADIO = "3.10.9.2"
@@ -35,7 +41,7 @@ def licensed():
     return library
 
 
-def create(split, count):
+def create(split, count, *, coherent=False):
     """Each trial uses an independent stream. Adjacent blocks need no phase continuity."""
     rng = np.random.default_rng(SEEDS[split])
     n = np.arange(SIZE)
@@ -60,6 +66,10 @@ def create(split, count):
             e[j] = RHO * e[j - 1] + np.sqrt(1 - RHO**2) * e[j]
         frequency = truth[trial] + 0.5 * thermal * e
         phase = rng.uniform(-np.pi, np.pi, (LENGTH, 1))
+        if coherent:
+            phase = (
+                phase[0] + (2 * np.pi * SIZE / RATE) * np.r_[0, np.cumsum(frequency[:-1])][:, None]
+            )
         wave = pilot * np.exp(1j * (phase + 2 * np.pi * frequency[:, None] * n / RATE))
         noise = (rng.normal(size=wave.shape) + 1j * rng.normal(size=wave.shape)) / np.sqrt(
             2 * snr[:, None]
