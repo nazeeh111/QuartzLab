@@ -24,7 +24,7 @@
             <strong id="source">Opening recording</strong
             ><span id="duration"></span>
           </div>
-          <h2>Event log</h2>
+          <h2>Event log <small>seconds</small></h2>
           <nav aria-label="Replay events" id="events"></nav>
           <div class="foot">
             <button id="details">Recording details</button>
@@ -89,6 +89,9 @@
               <option value="4">4×</option>
             </select>
           </section>
+          <div id="compact" class="mobile">
+            <strong id="mobileFrequency"></strong><span id="mobileState"></span>
+          </div>
           <div class="desk">
             <div class="charts">
               <section class="graph">
@@ -137,7 +140,13 @@
               </section>
               <section class="graph correction">
                 <div class="plotTitle">
-                  <h2>Receiver error <small>Hz</small></h2>
+                  <select aria-label="History measurement" id="trend">
+                    <option value="clock">Receiver error</option>
+                    <option value="source">Source offset</option>
+                    <option value="drift">Source drift</option>
+                    <option value="snr">Carrier SNR</option>
+                    <option value="power">Channel power</option>
+                  </select>
                   <span id="rangeLegend">Shading marks the valid range</span>
                 </div>
                 <canvas

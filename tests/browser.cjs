@@ -91,6 +91,10 @@ fs.mkdirSync(out, { recursive: true });
     await page.locator("#mode").selectOption("hold");
     await page.locator("#waterfall").click({ position: { x: 200, y: 42 } });
     await page.locator("#clock").click({ position: { x: 240, y: 75 } });
+    for (const trend of ["source", "drift", "snr", "power", "clock"]) {
+      await page.locator("#trend").selectOption(trend);
+      assert.ok((await text("rangeLegend")).length);
+    }
     await page.locator("#more").click();
     assert.match(await text("body"), /Stream sample/);
     await page.keyboard.press("Escape");

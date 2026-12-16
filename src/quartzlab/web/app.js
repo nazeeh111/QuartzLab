@@ -83,10 +83,10 @@ function eventLabel(f, prev) {
   if (f.events.includes("calibration"))
     return f.index ? "Recalibrated" : "Calibration";
   if (f.events.includes("capture")) return "Capture start";
-  if (f.level_change_hz != null) return "Level change";
+  if (f.level_change_hz != null) return "Offset step";
   const status = f.flags.join(", ");
   if (status === prev?.flags.join(", ")) return null;
-  if (status.includes("interference")) return "Interference?";
+  if (status.includes("interference")) return "Unresolved peaks";
   if (status.includes("reference missing")) return "Pilot loss";
   if (status.includes("below threshold")) return "Below threshold";
   return status ? status[0].toUpperCase() + status.slice(1) : "Recovered";
@@ -181,10 +181,14 @@ function setup() {
   };
   $("zoom").onchange = () => {
     cache = null;
+    if (Number($("zoom").value) === 1) view.center = null;
+    else if (markers.length) view.center = frequency(markers[0]);
     markers = [];
     draw();
   };
   $("mode").onchange = draw;
+  $("trend").onchange = drawClock;
+  if (!run.plan.calibrations.length) $("trend").value = "snr";
   $("clear").onclick = () => {
     markers = [];
     hover = null;
@@ -202,12 +206,13 @@ function setup() {
     if (!rows[idx].spectrum) return;
     if (markers.length === 2) markers = [];
     markers.push(binAt(e));
+    hover = null;
     drawSpectrum();
   };
   $("clock").onclick = (e) =>
     seekTime((e.offsetX - 40) / (e.target.clientWidth - 56));
   $("waterfall").onclick = (e) =>
-    seekTime((e.offsetY - 4) / (e.target.clientHeight - 28));
+    seekTime((e.offsetY - 8) / (e.target.clientHeight - 32));
   $("info").onclick = $("details").onclick = () => modal("recording");
   $("keys").onclick = () => modal("keys");
   $("export").onclick = () => modal("export");
@@ -299,6 +304,13 @@ function select(index, pause = true) {
       " valid" +
       (f.level_change_hz == null ? "" : " · Step " + hz(f.level_change_hz))
     : f.flags.map((s) => s[0].toUpperCase() + s.slice(1)).join(" · ");
+  $("mobileFrequency").textContent = ok
+    ? $("frequency").textContent
+    : "Frequency withheld";
+  $("mobileState").textContent = ok
+    ? "±" + unit(a.sigma * 1.96, "Hz", 3)
+    : $("uncertainty").textContent;
+  $("compact").classList.toggle("limited", !ok);
   const valid = f.valid.quality;
   readings("metrics", [
     ["Observed offset", hz(f.raw_hz)],
@@ -323,6 +335,7 @@ function select(index, pause = true) {
   readings("reference", [
     ["Pilot state", ref.state[0].toUpperCase() + ref.state.slice(1)],
     ["Receiver error", hz(ref.correction_hz)],
+    ["Error σ", unit(ref.sigma_hz, "Hz", 3)],
     ["Baseline", hz(ref.baseline_hz)],
     [
       "Allowed shift",
@@ -377,8 +390,8 @@ function colorAt(x, a, b) {
 function rgb(x) {
   const colors = [
     [248, 246, 248],
-    [237, 206, 220],
-    [216, 139, 173],
+    [235, 223, 230],
+    [221, 159, 186],
     [184, 51, 106],
     [105, 23, 57],
     [40, 10, 26],
@@ -462,7 +475,8 @@ function drawSpectrum() {
     " · " +
     unit(a[k], "dBFS", 1);
   const points = markers.slice();
-  if (hover != null && markers.length < 2) points.push(hover);
+  if (hover != null && !markers.includes(hover) && markers.length < 2)
+    points.push(hover);
   points.forEach((k, i) => {
     if (k < lo || k >= hi) return;
     line(p, x(k), top, x(k), bottom, ink);
@@ -482,12 +496,13 @@ function drawSpectrum() {
       unit(frequency(points[1]) - frequency(points[0]), "Hz", 1, true) +
       " · " +
       unit(a[points[1]] - a[points[0]], "dB", 1, true);
-  $("cursor").textContent = text || "Select two points to compare";
+  $("cursor").textContent =
+    text || "Select two bins to compare · Zoom centers on the first marker";
 }
 function drawWaterfall() {
   const { c, p, w, h, left, width, right } = setupCanvas("waterfall");
   const { lo, hi, low, high } = view;
-  const top = 4,
+  const top = 8,
     bottom = h - 24;
   const y = (t) => top + (t / run.duration_s) * (bottom - top);
   const key = [lo, hi, c.width, c.height, devicePixelRatio].join("/");
@@ -559,81 +574,121 @@ function drawWaterfall() {
 }
 function drawClock() {
   const { p, w, h, left, width, right } = setupCanvas("clock");
-  const refs = rows.map((r) => r.reference);
-  const values = refs
-    .flatMap((r) => [
-      r.correction_hz,
-      r.baseline_hz + r.limit_hz,
-      r.baseline_hz - r.limit_hz,
-    ])
+  const mode = $("trend").value;
+  const captions = {
+    clock: "Hz · Calibration limits shaded",
+    source: "Hz from target · ±1.96σ",
+    drift: "Hz/s · ±1.96σ",
+    snr: "dB · Valid frames only",
+    power: "dBFS · Valid frames only",
+  };
+  $("rangeLegend").textContent = captions[mode];
+  $("clock").setAttribute(
+    "aria-label",
+    $("trend").selectedOptions[0].textContent + " over time. " + captions[mode],
+  );
+  let series = rows.map((f) => {
+    let r = f.reference,
+      value = null,
+      sd = null,
+      lo = null,
+      hi = null;
+    if (mode === "clock") {
+      value = r.correction_hz;
+      if (
+        r.limit_hz != null &&
+        !["tuning changed", "certificate expired"].includes(r.state)
+      ) {
+        lo = r.baseline_hz - r.limit_hz;
+        hi = r.baseline_hz + r.limit_hz;
+      }
+    } else if (mode === "source" && f.valid.frequency) {
+      value = f.estimate.value - f.target_hz;
+      sd = f.estimate.sigma;
+    } else if (mode === "drift" && f.valid.drift) {
+      value = f.drift_hz_s;
+      sd = f.drift_sigma_hz_s;
+    } else if (mode === "snr" && f.valid.quality) value = f.snr_db;
+    else if (mode === "power" && f.valid.quality) value = f.power_dbfs;
+    if (sd != null) {
+      lo = value - 1.96 * sd;
+      hi = value + 1.96 * sd;
+    }
+    return { f, value, lo, hi };
+  });
+  const values = series
+    .flatMap((r) => [r.value, r.lo, r.hi])
     .filter(Number.isFinite);
   if (!values.length) {
-    label(p, "No reference data", w / 2, h / 2, "center");
-    $("rangeLegend").textContent = "No calibrated range";
+    label(
+      p,
+      mode === "clock" ? "No reference data" : "No valid measurements",
+      w / 2,
+      h / 2,
+      "center",
+    );
+    $("rangeLegend").textContent = "No available data";
     return;
   }
-  const range = Math.max(...values, 0) - Math.min(...values, 0) || 1;
+  let ymin = Math.min(...values),
+    ymax = Math.max(...values);
+  if (mode === "clock" || mode === "drift") {
+    ymin = Math.min(0, ymin);
+    ymax = Math.max(0, ymax);
+  }
+  if (ymax === ymin) {
+    ymin -= 1;
+    ymax += 1;
+  }
+  const range = ymax - ymin;
   const factor = 10 ** Math.floor(Math.log10(range / 4));
   const step =
     ([1, 2, 2.5, 5, 10].find((n) => n * factor >= range / 4) || 10) * factor;
-  const low = Math.floor(Math.min(0, ...values) / step) * step;
-  const high = Math.ceil(Math.max(0, ...values) / step) * step || step;
+  const low = Math.floor(ymin / step) * step,
+    high = Math.ceil(ymax / step) * step;
   const x = (t) => left + (width * t) / run.duration_s,
     y = (v) => h - 24 - ((h - 34) * (v - low)) / (high - low);
-  let last = null;
-  for (const f of rows) {
-    const r = f.reference;
-    if (
-      r.limit_hz != null &&
-      !["tuning changed", "certificate expired"].includes(r.state)
-    ) {
-      let a = y(r.baseline_hz + r.limit_hz),
-        b = y(r.baseline_hz - r.limit_hz);
-      p.fillStyle = "#fdf2f7";
+  const decimals = Math.min(
+    6,
+    Math.max(0, Math.ceil(-Math.log10(step)) + (step % 1 !== 0 ? 1 : 0)),
+  );
+  for (const { f, lo, hi } of series)
+    if (lo != null) {
+      let a = y(hi),
+        b = y(lo);
+      p.fillStyle = mode === "clock" ? "#fcecf3" : "#f8dbe8";
       p.fillRect(
         x(f.time_s),
         a,
         (width * f.samples) / run.rate_hz / run.duration_s,
-        b - a,
+        Math.max(0.5, b - a),
       );
     }
-  }
   for (let j = 0; j <= Math.round((high - low) / step); j++) {
     const value = low + j * step;
     line(p, left, y(value), right, y(value));
+    const caption = format(value, decimals);
     label(
       p,
-      format(
-        value,
-        Math.min(
-          4,
-          Math.max(0, Math.ceil(-Math.log10(step)) + (step % 1 !== 0 ? 1 : 0)),
-        ),
-      ),
+      caption.length > 6 ? value.toExponential(0) : caption,
       left - 8,
       y(value),
     );
   }
-  for (const f of rows) {
-    const r = f.reference,
-      v = r.correction_hz;
-    if (v == null) {
+  let last = null;
+  for (const { f, value } of series) {
+    if (value == null) {
       last = null;
       continue;
     }
-    if (f.events.length) last = null;
+    if (f.events.length || (f.level_change_hz != null && mode !== "clock"))
+      last = null;
     const a = x(f.time_s),
-      b = y(v);
-    if (last)
-      line(
-        p,
-        last[0],
-        last[1],
-        a,
-        b,
-        r.state === "calibrated" ? accent : wine,
-        2,
-      );
+      b = y(value);
+    const color =
+      mode === "clock" && f.reference.state !== "calibrated" ? wine : accent;
+    if (last) line(p, last[0], last[1], a, b, color, 2);
+    else line(p, a, b, a + 1, b, color, 2);
     if (f.index === idx) {
       p.fillStyle = wine;
       p.beginPath();
@@ -659,7 +714,7 @@ function drawClock() {
 function draw() {
   const zoom = Number($("zoom").value),
     span = Math.max(8, Math.floor(view.n / zoom));
-  const target = run.plan.target_hz ?? 0;
+  const target = view.center ?? run.plan.target_hz ?? 0;
   view.lo = bound(Math.floor(offsetBin(target) - span / 2), 0, view.n - span);
   view.hi = view.lo + span;
   drawSpectrum();

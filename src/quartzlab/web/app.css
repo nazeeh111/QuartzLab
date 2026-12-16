@@ -309,7 +309,7 @@ section {
   min-width: 0;
   display: grid;
   gap: 20px;
-  grid-template-rows: auto minmax(172px, 1fr);
+  grid-template-rows: auto 196px;
 }
 .graph,
 .inspector,
@@ -328,7 +328,7 @@ section {
   min-width: 1px;
 }
 #spectrum {
-  height: 190px;
+  height: 170px;
   margin-top: 8px;
 }
 .readout {
@@ -349,17 +349,18 @@ section {
   margin: 8px 0 12px;
 }
 #waterfall {
-  height: 172px;
+  height: 160px;
 }
 .axisText {
   text-align: center;
   margin-left: 40px;
 }
 #clock {
-  height: 120px;
+  contain: size;
+  height: 100px;
   margin-top: 8px;
-  flex: 1;
-  min-height: 116px;
+  flex: 1 1 100px;
+  min-height: 88px;
 }
 #rangeLegend {
   text-align: right;
@@ -724,5 +725,49 @@ dialog::backdrop {
   }
   #total {
     display: none;
+  }
+}
+
+#trend {
+  font-weight: 600;
+  font-size: 15px;
+  max-width: 55%;
+}
+#compact {
+  display: none;
+}
+#cursor {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  #compact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px 4px 0;
+  }
+  #mobileFrequency {
+    font-size: 16px;
+  }
+  #mobileState {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  #compact.limited,
+  #compact.limited #mobileState {
+    color: var(--risk);
+  }
+}
+@media (max-width: 620px) {
+  .charts {
+    grid-template-rows: auto 188px;
+  }
+  #trend {
+    font-size: 13px;
+  }
+  #cursor {
+    line-height: 1.3;
   }
 }
