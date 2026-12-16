@@ -39,11 +39,11 @@ def stationary(output, truth, k):
     }
 
 
-def score(output, truth, k):
+def score(output, truth, k, target=TARGET):
     error = output[:, :, 0] - truth
     half = output[:, :, 1] * k
     hit = abs(error) <= half
-    ready = (half <= TARGET).reshape(-1, CHANGE)
+    ready = (half <= target).reshape(-1, CHANGE)
     stop = _first(ready)
     confirmed = _first(ready & hit.reshape(-1, CHANGE))
     fired = stop <= CHANGE
@@ -88,7 +88,7 @@ def paired(ours, theirs, comparisons):
     """Resample whole paired trials, keeping acquisition and step together."""
     difference = (theirs[:, :2] - ours[:, :2]).mean(axis=1)
     rng = np.random.default_rng(929624)
-    samples = rng.choice(difference, (12000, len(difference))).mean(1)
+    samples = rng.choice(difference, (24000, len(difference))).mean(1)
     alpha = 0.025 / comparisons
     lo, hi = np.quantile(samples, [alpha, 1 - alpha])
     return {

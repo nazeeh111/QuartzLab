@@ -51,6 +51,7 @@ jobs:
             lscpu | grep -E 'Model name|Architecture'
             sha256sum "$MONAS_BIN" | cut -d " " -f1
           ) > work/evidence/versions.txt
+          /usr/bin/python3 -m bench.verify work/evidence
           cat work/evidence/versions.txt
           sha256sum work/evidence/results.json
           cat work/evidence/results.json

@@ -86,6 +86,7 @@ def run(root, external=False, dev=False):
         "trials": sizes,
         "sha256": {},
         "target_half_width_hz": TARGET,
+        "secondary_half_width_hz": 0.10,
         "target_coverage": COVERAGE,
         "coverage_tolerance": TOLERANCE,
         "cpu_budget_us": BUDGET_US,
@@ -97,7 +98,7 @@ def run(root, external=False, dev=False):
     scales = {}
     static = {}
     report["candidates"] = {}
-    comparisons = (2 * len(base) - 2 + len(PHASE)) * (len(sizes) - 1)
+    comparisons = 2 * (2 * len(base) - 2 + len(PHASE)) * (len(sizes) - 1)
     with tempfile.TemporaryDirectory() as d:
         folder = Path(d)
         for condition in ("independent", "continuous"):
@@ -113,6 +114,7 @@ def run(root, external=False, dev=False):
                 results = {}
                 rows = []
                 trial = {}
+                tight = {}
                 for method in methods:
                     raw, timing = evaluate(folder, method)
                     if train:
@@ -124,6 +126,19 @@ def run(root, external=False, dev=False):
                         print(split, method, "k", round(scales[method], 3), flush=True)
                         continue
                     values, trial[method] = score(raw, truth, scales[method])
+                    secondary, tight[method] = score(raw, truth, scales[method], target=0.10)
+                    values["tight"] = {
+                        k: secondary[k]
+                        for k in (
+                            "confirmed_s",
+                            "acquire_s",
+                            "reacquire_s",
+                            "width_stop_s",
+                            "coverage_at_width_stop",
+                            "width_stops",
+                            "unconfirmed",
+                        )
+                    }
                     values["stationary"] = stationary(raw, truth, static[method])
                     results[method] = dict(values, **timing)
                     print(
@@ -166,6 +181,7 @@ def run(root, external=False, dev=False):
                     if m == candidate:
                         continue
                     delta = paired(trial[candidate], trial[m], comparisons)
+                    delta["tight"] = paired(tight[candidate], tight[m], comparisons)
                     delta["eligible"] = all(
                         results[x]["coverage_matched"] and results[x]["within_budget"]
                         for x in (candidate, m)
