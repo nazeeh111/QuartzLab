@@ -87,7 +87,7 @@ class Line:
 class Spectrum:
     """One frame, no overlapping data or padding. Frequency units relative to tune."""
 
-    def __init__(self, iq, rate):
+    def __init__(self, iq, rate, *, positive_rail=0.995):
         self.iq = np.asarray(iq, dtype=np.complex128)
         self.rate, self.n = rate, len(self.iq)
         if self.n % 2 or self.n < 64 or not 0 < rate < math.inf:
@@ -97,7 +97,12 @@ class Spectrum:
         self.noise_bin = max(1e-24, float(np.median(self.power)) / math.log(2))
         self.noise = self.noise_bin * self.n / 1.5
         self.threshold = self.noise_bin * max(10**1.3, math.log(self.n / 1e-5))
-        self.clip = float(np.mean(np.maximum(abs(self.iq.real), abs(self.iq.imag)) >= 0.995))
+        self.clip = float(
+            np.mean(
+                (np.maximum(self.iq.real, self.iq.imag) >= positive_rail)
+                | (np.minimum(self.iq.real, self.iq.imag) <= -0.995)
+            )
+        )
 
     def band(self, center, radius):
         k = self.n // 2 + center / self.bin_hz
@@ -122,6 +127,19 @@ class Spectrum:
         var = self.noise / 2 * np.sum((w * t) ** 2) / (p * np.sum(w * t * t) ** 2)
         sigma = self.bin_hz * math.sqrt(var) / (2 * np.pi)
         return Line(hz, max(sigma, 1e-12 * self.bin_hz), p, k, db(p / self.noise_bin))
+
+    def confused(self, line):
+        """Guard the three central bins where a second line can hide.
+
+        Remove the fitted tone in the time domain, then check for local
+        residual energy. A pass cannot rule out coincident signals.
+        """
+        w, t = _basis(self.n)
+        wave = np.exp(2j * np.pi * line.hz / self.bin_hz * t)
+        amplitude = np.vdot(wave, self.iq * w)
+        residual = spectrum(self.iq - amplitude * wave)
+        local = residual[max(0, line.index - 2) : line.index + 3]
+        return bool(local.max() > max(1.5 * self.threshold, 1e-5 * line.power))
 
     def other_peaks(self, line, center, radius):
         lo, hi = self.band(center, radius)

@@ -65,6 +65,8 @@ class Plan:
     span_hz: float | None = None
     capacity: int = 24
     rho: float = 0.0
+    origin: str = "controlled"
+    sample_rate_hz: float | None = None
     calibrations: tuple[Certificate, ...] = ()
 
     @classmethod
@@ -72,10 +74,17 @@ class Plan:
         settings = dict(rec.plan)
         settings.pop("data_sha512", None)
         settings["calibrations"] = tuple(Certificate(**c) for c in settings.get("calibrations", []))
-        p = cls(**settings)
-        n, fs = p.frame_size, rec.rate
-        if p.version != 1 or not 128 <= index(n) <= 65536 or n % 2:
+        return cls(**settings).validate(rec.rate, len(rec.samples))
+
+    def validate(self, fs, count):
+        p = self
+        n = p.frame_size
+        if type(p.version) is not int or p.version != 1 or not 128 <= index(n) <= 65536 or n % 2:
             raise ValueError("need plan v1 and even frame size 128..65536")
+        if p.origin not in ("controlled", "synthetic", "licensed"):
+            raise ValueError("invalid recording origin")
+        if p.sample_rate_hz is not None and number(p.sample_rate_hz) != fs:
+            raise ValueError("sample rate disagrees with analysis plan")
         Window(p.capacity, number(p.rho))
         span = number(p.span_hz) if p.span_hz is not None else fs / 32
         if not 2 * fs / n <= span < fs / 2:
@@ -87,14 +96,14 @@ class Plan:
             raise ValueError("analysis band must clear DC and Nyquist")
         last = -1
         for c in p.calibrations:
-            c.check(fs, n, len(rec.samples), p.target_hz, span)
+            c.check(fs, n, count, p.target_hz, span)
             if c.at <= last:
                 raise ValueError("calibrations must be strictly ordered")
             last = c.at
         return p
 
 
-def reference(sp, cert, nominal, age_s, center):
+def reference(sp, cert, nominal, age_s, center, radius=0.0):
     """Estimate observed = intercept + scale * true with known pilot offsets."""
     info = {
         "state": "unreferenced",
@@ -117,14 +126,19 @@ def reference(sp, cert, nominal, age_s, center):
     if center != cert.center_hz:
         info["state"] = "tuning changed"
         return info, None
-    if age_s >= cert.max_age_s:
+    if age_s + sp.n / sp.rate > cert.max_age_s:
         info["state"] = "certificate expired"
         return info, None
     lines = []
     for p in cert.pilots_hz:
         expected = p + cert.baseline_hz
         line = sp.line(expected, 6 * sp.bin_hz)
-        if line is None or line.prominence_db < 19 or sp.other_peaks(line, expected, 6 * sp.bin_hz):
+        if (
+            line is None
+            or line.prominence_db < 19
+            or sp.confused(line)
+            or sp.other_peaks(line, expected, 6 * sp.bin_hz)
+        ):
             info["state"] = "reference missing or ambiguous"
             return info, None
         lines.append(line)
@@ -153,9 +167,17 @@ def reference(sp, cert, nominal, age_s, center):
 
     intercept = lines[0].hz - scale * left
     correction = intercept + (scale - 1) * nominal
-    extra = abs(nominal - left) * scale_sd if len(lines) == 1 else 0.0
+    extra = (abs(nominal - left) + radius) * scale_sd if len(lines) == 1 else 0.0
     sd = hypot(uncertainty(nominal), cert.common_sigma_hz, extra)
-    info.update(correction_hz=correction, sigma_hz=sd, intercept_hz=intercept)
+    info.update(
+        correction_hz=correction,
+        sigma_hz=sd,
+        intercept_hz=intercept,
+        random_sigma_hz=uncertainty(nominal),
+        systematic_sigma_hz=hypot(cert.common_sigma_hz, extra),
+        margin_hz=cert.limit_hz - abs(correction - cert.baseline_hz) - 1.96 * sd,
+        model="two-pilot affine" if len(lines) == 2 else "one pilot, external scale bound",
+    )
     if abs(correction - cert.baseline_hz) + 1.96 * sd > cert.limit_hz:
         info["state"] = "receiver drift"
     elif (abs(scale - 1) + 1.96 * scale_sd) * 1e6 > cert.scale_limit_ppm:
@@ -178,9 +200,11 @@ class Analyzer:
         self.window = Window(self.plan.capacity, self.plan.rho, adaptive=True)
         self.clock = Window(self.plan.capacity, self.plan.rho, adaptive=True)
 
-    def observe(self, iq, tick, start, center, *, trace_bins=0):
+    def observe(self, iq, tick, start, center, *, trace_bins=0, positive_rail=0.995):
         p = self.plan
-        sp = Spectrum(iq, self.rate)
+        if len(iq) != p.frame_size:
+            raise ValueError("a complete frame is required")
+        sp = Spectrum(iq, self.rate, positive_rail=positive_rail)
         target = p.target_hz
         radius = p.span_hz if p.span_hz is not None else self.rate / 32
         if target is None:
@@ -208,6 +232,10 @@ class Analyzer:
         else:
             if snr < -3:
                 flags.append("low SNR")
+            if abs(line.hz - target) > radius - 1.5 * sp.bin_hz:
+                flags.append("channel edge")
+            if not sp.clip and sp.confused(line):
+                flags.append("unresolved carrier residual")
             if mod == "unresolved":
                 flags.append("interference or complex modulation")
             if image is not None and image > -26:
@@ -215,15 +243,26 @@ class Analyzer:
             if dc > db(line.power) - 16:
                 flags.append("DC contamination")
         age = (start - self.epoch_start) / self.rate if self.cert else None
-        ref, solution = reference(sp, self.cert, target, age, center)
+        ref, solution = reference(sp, self.cert, target, age, center, radius)
         if sp.clip:
             ref["state"] = "clipping"
             ref["correction_hz"] = ref["sigma_hz"] = ref["scale_ppm"] = None
-        ref["rate_hz_s"] = None
+            for key in (
+                "intercept_hz",
+                "margin_hz",
+                "scale_sigma_ppm",
+                "random_sigma_hz",
+                "systematic_sigma_hz",
+            ):
+                ref.pop(key, None)
+            ref["pilot_hz"] = []
+        ref["rate_hz_s"] = ref["rate_sigma_hz_s"] = None
         if ref["correction_hz"] is not None:
-            clock = self.clock.add(tick, ref["correction_hz"], ref["sigma_hz"])
+            self.clock.common = ref["systematic_sigma_hz"]
+            clock = self.clock.add(tick, ref["correction_hz"], ref["random_sigma_hz"])
             if clock and clock.slope is not None:
                 ref["rate_hz_s"] = clock.slope / self.period
+                ref["rate_sigma_hz_s"] = clock.slope_sigma / self.period
         else:
             self.clock.reset()
         status = dict(
@@ -253,7 +292,17 @@ class Analyzer:
                 status["drift"] = True
         else:
             self.window.reset()
+        ambiguity = []
+        if not status["frequency"]:
+            ambiguity.append("source and receiver changes unresolved")
+        elif ref["scale_ppm"] is None:
+            ambiguity.append("clock scale bounded externally, not measured")
+        if line is not None:
+            ambiguity.append("coincident sources cannot be excluded")
+        if mod and mod != "CW":
+            ambiguity.append("overlapping signals may mimic modulation")
         out = dict(
+            ambiguity=ambiguity,
             reference=ref,
             flags=flags,
             valid=status,
@@ -341,7 +390,16 @@ def frames(rec: Recording, *, trace_bins=0):
                 frequency_hz=None,
             )
         else:
-            frame.update(analyzer.observe(data, i, clock, seg.center, trace_bins=trace_bins))
+            frame.update(
+                analyzer.observe(
+                    data,
+                    i,
+                    clock,
+                    seg.center,
+                    trace_bins=trace_bins,
+                    positive_rail=127 / 128 if rec.encoding == "ci8" else 0.995,
+                )
+            )
         yield frame
 
 

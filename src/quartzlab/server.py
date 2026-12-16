@@ -30,7 +30,11 @@ def server(recording, port=0, *, synthetic=False):
     if not 0 <= port <= 65535:
         raise ValueError("port must be 0..65535")
     result = analyze(recording, trace_bins=1024, limit=2048)
-    result["source"] = "Synthetic experiment" if synthetic else "SigMF recording"
+    result["source"] = (
+        "Synthetic experiment"
+        if synthetic or recording.plan.get("origin") == "synthetic"
+        else "SigMF recording"
+    )
     rows = result["frames"]
     summary = {k: v for k, v in result.items() if k != "frames"}
     summary.update(frame_count=len(rows))
@@ -125,7 +129,11 @@ def standalone(output, path=None):
     with tempfile.TemporaryDirectory(prefix="quartzlab-") as directory:
         data = load(path if path else demo(Path(directory) / "demo"))
         report = analyze(data, trace_bins=1024, limit=2048)
-        report["source"] = "Synthetic experiment" if path is None else "SigMF recording"
+        report["source"] = (
+            "Synthetic experiment"
+            if path is None or data.plan.get("origin") == "synthetic"
+            else "SigMF recording"
+        )
     web = asset("index.html").read_text(encoding="utf-8")
     css = (
         asset("app.css")

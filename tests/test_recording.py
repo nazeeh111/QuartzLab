@@ -138,3 +138,61 @@ def test_device_guard_and_aggregate_only():
     assert result["valid_blocks"] + result["dropped_blocks"] == 4
     assert result["occupied_fraction"] == 1
     assert all(not isinstance(x, (dict, list, np.ndarray)) for x in result.values())
+
+
+def test_channel_monitor_counts_unknowns_and_never_keeps_traces():
+    class Stub:
+        blocks = 0
+        closed = False
+
+        def read_samples(self, n):
+            self.blocks += 1
+            x = 0.3 * np.exp(2j * np.pi * 64 * np.arange(n) / n)
+            if self.blocks == 2:
+                x[0] = 1
+            if self.blocks == 3:
+                x[0] = complex(float("nan"), 0)
+            if self.blocks == 4:
+                x *= 0
+            return x
+
+        def close(self):
+            self.closed = True
+
+    s = Stub()
+    res = monitor(
+        authorized=True,
+        center_hz=100e6,
+        rate_hz=8192,
+        blocks=4,
+        size=512,
+        target_hz=1024,
+        span_hz=160,
+        gain_db=10,
+        factory=lambda: s,
+    )
+    assert res["scope"] == "channel" and s.closed and s.gain == 10
+    assert res["unknown_blocks"] == res["clipped_blocks"] + res["invalid_blocks"] == 2
+    assert res["cw_blocks"] == res["quality_blocks"] == res["occupied_blocks"] == 1
+    assert (res["occupancy_lower"], res["occupied_fraction"], res["occupancy_upper"]) == (
+        0.25,
+        0.5,
+        0.75,
+    )
+    assert all(not isinstance(v, (list, dict, np.ndarray)) for v in res.values())
+    assert not res["calibrated"] and res["hardware_loss"] == "unknown"
+
+
+def test_failed_read_closes_and_can_restart():
+    class Short:
+        def read_samples(self, n):
+            return np.zeros(n - 1, dtype=complex)
+
+        def close(self):
+            self.closed = True
+
+    device = Short()
+    for _ in range(2):
+        with pytest.raises(OSError, match="short device read"):
+            monitor(authorized=True, center_hz=1e8, rate_hz=2e6, blocks=2, factory=lambda: device)
+        assert device.closed

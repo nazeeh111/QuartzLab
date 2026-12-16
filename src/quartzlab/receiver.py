@@ -9,6 +9,7 @@ from threading import Condition, Thread
 import numpy as np
 
 from .dsp import Spectrum, db
+from .analysis import Analyzer, Plan
 from .recording import number
 
 
@@ -83,7 +84,17 @@ class SampleQueue:
 
 
 def monitor(
-    *, authorized=False, center_hz, rate_hz, blocks=64, size=16384, capacity=8, factory=None
+    *,
+    authorized=False,
+    center_hz,
+    rate_hz,
+    blocks=64,
+    size=16384,
+    capacity=8,
+    factory=None,
+    target_hz=None,
+    span_hz=None,
+    gain_db=None,
 ):
     """Inspect controlled RX in memory, returning only aggregate load and quality counts."""
     if authorized is not True:
@@ -98,9 +109,22 @@ def monitor(
         and size % 512 == 0
     ):
         raise ValueError("invalid tuning, rate, block count or size")
+    if gain_db is not None:
+        number(gain_db, "gain")
+    if target_hz is None and span_hz is not None:
+        raise ValueError("span requires a fixed target")
+    plan = Plan(frame_size=size, target_hz=target_hz, span_hz=span_hz).validate(
+        rate_hz, blocks * size
+    )
+    analyzer = Analyzer(plan, rate_hz) if target_hz is not None else None
     queue = SampleQueue(capacity)
     if factory is None:
-        from rtlsdr import RtlSdr
+        try:
+            from rtlsdr import RtlSdr
+        except (ImportError, OSError) as e:
+            raise ImportError(
+                "install quartzlab[rtl] and the librtlsdr driver for controlled RX"
+            ) from e
 
         factory = RtlSdr
     errors = []
@@ -111,6 +135,13 @@ def monitor(
             device = factory()
             device.sample_rate = rate_hz
             device.center_freq = center_hz
+            if gain_db is not None:
+                device.gain = gain_db
+            if (
+                abs(float(device.sample_rate) / rate_hz - 1) > 1 / size
+                or abs(float(device.center_freq) - center_hz) > rate_hz / size
+            ):
+                raise OSError("tuning readback outside one-bin tolerance")
             for _ in range(blocks):
                 chunk = device.read_samples(size)
                 if len(chunk) != size:
@@ -131,25 +162,46 @@ def monitor(
     thread.start()
     valid = busy = clipped = invalid = 0
     sum_power = 0.0
+    sum_snr = 0.0
+    quality = 0
+    indicators = {"CW": 0, "AM-like": 0, "FM/PM-like": 0}
     while (block := queue.take()) is not None:
         x = block.samples
         if not np.isfinite(x).all():
             invalid += 1
             continue
-        frame = Spectrum(x, rate_hz)
-        if frame.clip:
+        reading = None
+        if analyzer is None:
+            frame = Spectrum(x, rate_hz)
+            clipping = frame.clip
+        else:
+            reading = analyzer.observe(x, block.start // size, block.start, center_hz)
+            clipping = reading["clip_fraction"]
+        if clipping:
             clipped += 1
             continue
-        p = frame.power
-        p[size // 2 - 2 : size // 2 + 3] = 0
+        if reading is None:
+            p = frame.power
+            p[size // 2 - 2 : size // 2 + 3] = 0
+            busy += int(p.max() > frame.threshold)
+        else:
+            busy += int(reading["occupied"])
+            if reading["valid"]["quality"]:
+                sum_snr += reading["snr_db"]
+                quality += 1
+                indicators[reading["modulation"]] += 1
         valid += 1
-        busy += int(p.max() > frame.threshold)
         sum_power += float(np.mean(np.abs(x) ** 2))
     thread.join()
     if errors:
         raise OSError(f"receiver stopped after {queue.stats()}: {errors[0]}") from errors[0]
-    return dict(
+    aggregate = dict(
         queue.stats(),
+        attempted_blocks=blocks,
+        unknown_blocks=blocks - valid,
+        occupancy_lower=busy / blocks,
+        occupancy_upper=(busy + blocks - valid) / blocks,
+        scope="channel" if analyzer else "whole span excluding DC",
         valid_blocks=valid,
         clipped_blocks=clipped,
         invalid_blocks=invalid,
@@ -159,3 +211,12 @@ def monitor(
         hardware_loss="unknown",
         calibrated=False,
     )
+    if analyzer:
+        aggregate.update(
+            quality_blocks=quality,
+            mean_snr_db=sum_snr / quality if quality else None,
+            cw_blocks=indicators["CW"],
+            am_like_blocks=indicators["AM-like"],
+            angle_modulation_blocks=indicators["FM/PM-like"],
+        )
+    return aggregate

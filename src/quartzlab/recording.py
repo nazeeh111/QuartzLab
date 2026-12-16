@@ -194,5 +194,7 @@ def write_bundle(root, samples, rate, captures, plan):
         "annotations": [],
     }
     (root / "signal.sigmf-meta").write_text(dump(meta), encoding="utf-8")
-    (root / "signal.quartz.json").write_text(dump(dict(plan, data_sha512=sha)), encoding="utf-8")
+    (root / "signal.quartz.json").write_text(
+        dump(dict(plan, data_sha512=sha, sample_rate_hz=rate)), encoding="utf-8"
+    )
     return data.with_suffix(".sigmf-meta")

@@ -862,6 +862,10 @@ function modal(type) {
       ["Source slope σ", unit(f.drift_sigma_hz_s, "Hz/s", 4)],
       ["Receiver slope", unit(r.rate_hz_s, "Hz/s", 3, true)],
       ["Reference σ", unit(r.sigma_hz, "Hz", 4)],
+      ["Drift margin", hz(r.margin_hz)],
+      ["Scale σ", unit(r.scale_sigma_ppm, "ppm", 2)],
+      ["Clock slope σ", unit(r.rate_sigma_hz_s, "Hz/s", 4)],
+      ["Reference model", r.model],
       ["Shared floor", unit(r.common_sigma_hz, "Hz", 4)],
       ["Measured pilots", r.pilot_hz?.map(hz).join(" / ") || empty],
       ["Noise per bin", unit(f.noise_bin_dbfs, "dBFS")],
@@ -870,6 +874,13 @@ function modal(type) {
       ["Modulation rate", unit(f.modulation_hz, "Hz", 2)],
       ["AM depth", pct(f.am_depth)],
     ]);
+    if (f.ambiguity?.length)
+      make(
+        "p",
+        f.ambiguity.map((s) => s[0].toUpperCase() + s.slice(1)).join(". ") +
+          ".",
+        body,
+      );
     make(
       "p",
       "σ is one model standard error. Signal classes describe spectral patterns. Overlapping tones can mimic modulation.",

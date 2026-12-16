@@ -9,7 +9,7 @@ import sys
 from . import __version__
 from .analysis import analyze, frames
 from .recording import dump, load
-from .synthetic import demo
+from .synthetic import KINDS, demo
 
 
 def render(report, selected, *, charts=True):
@@ -90,7 +90,7 @@ def parser():
     d.add_argument("--seed", type=int, default=712)
     d.add_argument(
         "--kind",
-        choices=["drift", "cw", "am", "fm", "noise", "interference", "clip", "loss"],
+        choices=KINDS,
         default="drift",
     )
     r = sub.add_parser("replay", help="analyze a controlled SigMF recording")
@@ -109,6 +109,10 @@ def parser():
     m.add_argument("--rate-hz", type=float, default=2048000)
     m.add_argument("--blocks", type=int, default=64)
     m.add_argument("--capacity", type=int, default=8)
+    m.add_argument("--size", type=int, default=16384, help="samples per block, a multiple of 512")
+    m.add_argument("--gain-db", type=float, help="requested receiver gain in dB")
+    m.add_argument("--target-hz", type=float, help="measure a fixed channel relative to tune")
+    m.add_argument("--span-hz", type=float, help="channel half-width in Hz")
     view = sub.add_parser("serve", help="open a read-only loopback API and instrument")
     view.add_argument("path", nargs="?", help="SigMF path or bundle, default synthetic example")
     view.add_argument("--port", type=int, default=0, help="0 selects a free port")
@@ -153,6 +157,10 @@ def main(argv=None):
                         rate_hz=a.rate_hz,
                         blocks=a.blocks,
                         capacity=a.capacity,
+                        size=a.size,
+                        gain_db=a.gain_db,
+                        target_hz=a.target_hz,
+                        span_hz=a.span_hz,
                     )
                 )
             )
