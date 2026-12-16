@@ -1,0 +1,3023 @@
+{
+  "audit": {
+    "compiled_monas": {
+      "attempt_window": [
+        1.714285714285714,
+        0.8571428571428571
+      ],
+      "session": [
+        0.02302000548095369,
+        0.0993263139087243
+      ]
+    },
+    "data": [
+      [
+        0,
+        0.1
+      ],
+      [
+        1,
+        1
+      ],
+      null,
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "last_four_attempts_batch": [
+      1.714285714285714,
+      0.8571428571428571
+    ],
+    "last_four_valid_batch": [
+      0.023020005480953686,
+      0.0993263139087243
+    ],
+    "max_abs_error": 1.2490009027033011e-14,
+    "naive_equal_sigma": 0.5,
+    "packet_count": 5,
+    "quartzlab": [
+      1.7142857142857144,
+      0.8571428571428571
+    ],
+    "random_nonempty_windows": 720,
+    "session_batch": [
+      0.023020005480953686,
+      0.0993263139087243
+    ],
+    "session_valid": 4,
+    "window_attempts": 4,
+    "window_valid": 3
+  },
+  "candidates": {
+    "continuous-licensed": "coherent",
+    "continuous-synthetic": "coherent",
+    "independent-licensed": "adaptive",
+    "independent-synthetic": "adaptive"
+  },
+  "coverage_tolerance": 0.02,
+  "cpu_budget_us": 1000,
+  "external": true,
+  "frame_size": 256,
+  "gnu_radio": "3.10.9.2",
+  "liquid_dsp": "5cd97d3e883754c7c1d8ba32dbae48573cd059f8",
+  "mode": "held-out",
+  "monas": "8839261f94a1dfcab1a22040f2f8834e980793a5",
+  "numpy": "1.26.4",
+  "paired": {
+    "continuous-licensed": {
+      "adaptive": {
+        "coverage_gap": 0.00542534722222221,
+        "cpu_close": true,
+        "cpu_ratio": 1.1837844892230156,
+        "eligible": true,
+        "saving_ms": 120.27994791666667,
+        "simultaneous_95_ms": [
+          111.2393095999053,
+          129.2880341500947
+        ],
+        "tight": {
+          "saving_ms": 333.8541666666667,
+          "simultaneous_95_ms": [
+            323.8398788914536,
+            343.3978548916903
+          ]
+        }
+      },
+      "bocpd": {
+        "coverage_gap": 0.004470486111111116,
+        "cpu_close": true,
+        "cpu_ratio": 1.229003234706359,
+        "eligible": true,
+        "saving_ms": 113.02083333333333,
+        "simultaneous_95_ms": [
+          101.49739583333334,
+          124.322334058357
+        ],
+        "tight": {
+          "saving_ms": 331.7057291666667,
+          "simultaneous_95_ms": [
+            321.6086555249763,
+            341.27604166666663
+          ]
+        }
+      },
+      "discount": {
+        "coverage_gap": 0.0048177083333332815,
+        "cpu_close": false,
+        "cpu_ratio": 1.62127545652533,
+        "eligible": true,
+        "saving_ms": 128.09244791666666,
+        "simultaneous_95_ms": [
+          116.57785126657197,
+          139.99766956676135
+        ],
+        "tight": {
+          "saving_ms": 334.44010416666663,
+          "simultaneous_95_ms": [
+            324.2719985499526,
+            343.97786458333337
+          ]
+        }
+      },
+      "fixed12": {
+        "coverage_gap": 0.006640624999999956,
+        "cpu_close": true,
+        "cpu_ratio": 1.2347194181672172,
+        "eligible": true,
+        "saving_ms": 632.421875,
+        "simultaneous_95_ms": [
+          625.7960186582624,
+          638.5801465583569
+        ],
+        "tight": {
+          "saving_ms": 334.44010416666663,
+          "simultaneous_95_ms": [
+            324.2719985499526,
+            343.97786458333337
+          ]
+        }
+      },
+      "fixed24": {
+        "coverage_gap": 0.003949652777777812,
+        "cpu_close": true,
+        "cpu_ratio": 1.0781983103484718,
+        "eligible": true,
+        "saving_ms": 632.421875,
+        "simultaneous_95_ms": [
+          625.7960186582624,
+          638.5801465583569
+        ],
+        "tight": {
+          "saving_ms": 334.44010416666663,
+          "simultaneous_95_ms": [
+            324.2719985499526,
+            343.97786458333337
+          ]
+        }
+      },
+      "fixed4": {
+        "coverage_gap": 0.0033854166666666963,
+        "cpu_close": false,
+        "cpu_ratio": 1.4450599461498508,
+        "eligible": true,
+        "saving_ms": 632.421875,
+        "simultaneous_95_ms": [
+          625.7960186582624,
+          638.5801465583569
+        ],
+        "tight": {
+          "saving_ms": 334.44010416666663,
+          "simultaneous_95_ms": [
+            324.2719985499526,
+            343.97786458333337
+          ]
+        }
+      },
+      "gnu": {
+        "coverage_gap": 0.0027343749999999556,
+        "cpu_close": false,
+        "cpu_ratio": 1.5614465302832699,
+        "eligible": true,
+        "saving_ms": 628.02734375,
+        "simultaneous_95_ms": [
+          620.4427083333334,
+          634.9609375
+        ],
+        "tight": {
+          "saving_ms": 334.44010416666663,
+          "simultaneous_95_ms": [
+            324.2719985499526,
+            343.97786458333337
+          ]
+        }
+      },
+      "kalman": {
+        "coverage_gap": 0.0032986111111110716,
+        "cpu_close": false,
+        "cpu_ratio": 1.6455166544369875,
+        "eligible": true,
+        "saving_ms": 72.0703125,
+        "simultaneous_95_ms": [
+          64.6454227331913,
+          79.73492246685603
+        ],
+        "tight": {
+          "saving_ms": 334.44010416666663,
+          "simultaneous_95_ms": [
+            324.2719985499526,
+            343.97786458333337
+          ]
+        }
+      },
+      "monas": {
+        "coverage_gap": 0.001258680555555558,
+        "cpu_close": false,
+        "cpu_ratio": 2.6635425901685297,
+        "eligible": true,
+        "saving_ms": 184.53776041666666,
+        "simultaneous_95_ms": [
+          173.69198885830966,
+          196.10269257516572
+        ],
+        "tight": {
+          "saving_ms": 334.44010416666663,
+          "simultaneous_95_ms": [
+            324.2719985499526,
+            343.97786458333337
+          ]
+        }
+      },
+      "phase_fixed4": {
+        "coverage_gap": 0.003081597222222232,
+        "cpu_close": true,
+        "cpu_ratio": 1.1080209287772418,
+        "eligible": true,
+        "saving_ms": 75.78125,
+        "simultaneous_95_ms": [
+          61.56774347478693,
+          91.01582845052079
+        ],
+        "tight": {
+          "saving_ms": 334.44010416666663,
+          "simultaneous_95_ms": [
+            324.2719985499526,
+            343.97786458333337
+          ]
+        }
+      },
+      "phase_kalman": {
+        "coverage_gap": 0.0007812500000000666,
+        "cpu_close": true,
+        "cpu_ratio": 1.0042675007195718,
+        "eligible": true,
+        "saving_ms": -12.5,
+        "simultaneous_95_ms": [
+          -16.802802808357008,
+          -8.587822191642996
+        ],
+        "tight": {
+          "saving_ms": 288.9322916666667,
+          "simultaneous_95_ms": [
+            274.67739220821494,
+            302.4266375917377
+          ]
+        }
+      },
+      "phase_white": {
+        "coverage_gap": 0.002907986111111094,
+        "cpu_close": true,
+        "cpu_ratio": 1.0208182308670963,
+        "eligible": true,
+        "saving_ms": 15.690104166666666,
+        "simultaneous_95_ms": [
+          11.061780524976326,
+          21.067125725023672
+        ],
+        "tight": {
+          "saving_ms": -3.5481770833333335,
+          "simultaneous_95_ms": [
+            -7.682291666666666,
+            0.6747529000946884
+          ]
+        }
+      },
+      "single": {
+        "coverage_gap": 0.007942708333333326,
+        "cpu_close": false,
+        "cpu_ratio": 1.713071972927144,
+        "eligible": true,
+        "saving_ms": 632.421875,
+        "simultaneous_95_ms": [
+          625.7960186582624,
+          638.5801465583569
+        ],
+        "tight": {
+          "saving_ms": 334.44010416666663,
+          "simultaneous_95_ms": [
+            324.2719985499526,
+            343.97786458333337
+          ]
+        }
+      }
+    },
+    "continuous-synthetic": {
+      "adaptive": {
+        "coverage_gap": 0.0010416666666666075,
+        "cpu_close": true,
+        "cpu_ratio": 1.2066024964362987,
+        "eligible": true,
+        "saving_ms": 115.33203125,
+        "simultaneous_95_ms": [
+          104.18736313328598,
+          126.13640987511835
+        ],
+        "tight": {
+          "saving_ms": 332.03125,
+          "simultaneous_95_ms": [
+            321.2239583333333,
+            342.40059592507106
+          ]
+        }
+      },
+      "bocpd": {
+        "coverage_gap": 0.0011718749999999334,
+        "cpu_close": false,
+        "cpu_ratio": 1.2623476184400377,
+        "eligible": true,
+        "saving_ms": 105.72916666666667,
+        "simultaneous_95_ms": [
+          93.27638568300189,
+          118.67012717507102
+        ],
+        "tight": {
+          "saving_ms": 330.4361979166667,
+          "simultaneous_95_ms": [
+            319.7472589666193,
+            340.97131902521306
+          ]
+        }
+      },
+      "discount": {
+        "coverage_gap": 0.0010850694444444198,
+        "cpu_close": false,
+        "cpu_ratio": 1.5739162710733188,
+        "eligible": true,
+        "saving_ms": 122.62369791666666,
+        "simultaneous_95_ms": [
+          111.57668604995264,
+          134.05249393347535
+        ],
+        "tight": {
+          "saving_ms": 333.0729166666667,
+          "simultaneous_95_ms": [
+            322.27737889145357,
+            343.3919270833333
+          ]
+        }
+      },
+      "fixed12": {
+        "coverage_gap": 0.005121527777777857,
+        "cpu_close": true,
+        "cpu_ratio": 1.2493583714301393,
+        "eligible": true,
+        "saving_ms": 628.8736979166667,
+        "simultaneous_95_ms": [
+          621.472519383286,
+          635.2006577000473
+        ],
+        "tight": {
+          "saving_ms": 333.0729166666667,
+          "simultaneous_95_ms": [
+            322.27737889145357,
+            343.3919270833333
+          ]
+        }
+      },
+      "fixed24": {
+        "coverage_gap": 0.006597222222222254,
+        "cpu_close": true,
+        "cpu_ratio": 1.0977736617370852,
+        "eligible": true,
+        "saving_ms": 628.8736979166667,
+        "simultaneous_95_ms": [
+          621.472519383286,
+          635.2006577000473
+        ],
+        "tight": {
+          "saving_ms": 333.0729166666667,
+          "simultaneous_95_ms": [
+            322.27737889145357,
+            343.3919270833333
+          ]
+        }
+      },
+      "fixed4": {
+        "coverage_gap": 0.0014322916666666963,
+        "cpu_close": false,
+        "cpu_ratio": 1.4708166653404708,
+        "eligible": true,
+        "saving_ms": 628.8736979166667,
+        "simultaneous_95_ms": [
+          621.472519383286,
+          635.2006577000473
+        ],
+        "tight": {
+          "saving_ms": 333.0729166666667,
+          "simultaneous_95_ms": [
+            322.27737889145357,
+            343.3919270833333
+          ]
+        }
+      },
+      "gnu": {
+        "coverage_gap": 0.006640624999999956,
+        "cpu_close": false,
+        "cpu_ratio": 1.6198344819429271,
+        "eligible": true,
+        "saving_ms": 623.2096354166666,
+        "simultaneous_95_ms": [
+          615.2698401248816,
+          630.0367320667614
+        ],
+        "tight": {
+          "saving_ms": 333.0729166666667,
+          "simultaneous_95_ms": [
+            322.27737889145357,
+            343.3919270833333
+          ]
+        }
+      },
+      "kalman": {
+        "coverage_gap": 4.340277777781232e-05,
+        "cpu_close": false,
+        "cpu_ratio": 1.6227050821945543,
+        "eligible": true,
+        "saving_ms": 69.36848958333333,
+        "simultaneous_95_ms": [
+          60.15323523319128,
+          79.07493822502367
+        ],
+        "tight": {
+          "saving_ms": 333.0729166666667,
+          "simultaneous_95_ms": [
+            322.27737889145357,
+            343.3919270833333
+          ]
+        }
+      },
+      "monas": {
+        "coverage_gap": 0.008333333333333304,
+        "cpu_close": false,
+        "cpu_ratio": 2.8142194638016846,
+        "eligible": true,
+        "saving_ms": 173.66536458333334,
+        "simultaneous_95_ms": [
+          162.7248498165246,
+          184.2625750917377
+        ],
+        "tight": {
+          "saving_ms": 333.0729166666667,
+          "simultaneous_95_ms": [
+            322.27737889145357,
+            343.3919270833333
+          ]
+        }
+      },
+      "phase_fixed4": {
+        "coverage_gap": 0.0013454861111111827,
+        "cpu_close": true,
+        "cpu_ratio": 1.1305091216519594,
+        "eligible": true,
+        "saving_ms": 78.3203125,
+        "simultaneous_95_ms": [
+          65.0390625,
+          92.52196340849903
+        ],
+        "tight": {
+          "saving_ms": 333.0729166666667,
+          "simultaneous_95_ms": [
+            322.27737889145357,
+            343.3919270833333
+          ]
+        }
+      },
+      "phase_kalman": {
+        "coverage_gap": 0.0009548611111112049,
+        "cpu_close": true,
+        "cpu_ratio": 1.0532846030228715,
+        "eligible": true,
+        "saving_ms": -11.360677083333332,
+        "simultaneous_95_ms": [
+          -15.305406975023674,
+          -7.188082608309661
+        ],
+        "tight": {
+          "saving_ms": 292.4153645833333,
+          "simultaneous_95_ms": [
+            277.9651526248816,
+            305.77066132516575
+          ]
+        }
+      },
+      "phase_white": {
+        "coverage_gap": 0.0006510416666666297,
+        "cpu_close": true,
+        "cpu_ratio": 0.9800900123489754,
+        "eligible": true,
+        "saving_ms": 14.16015625,
+        "simultaneous_95_ms": [
+          11.067708333333334,
+          17.122395833333336
+        ],
+        "tight": {
+          "saving_ms": -1.8229166666666667,
+          "simultaneous_95_ms": [
+            -5.696614583333333,
+            2.6751986416903386
+          ]
+        }
+      },
+      "single": {
+        "coverage_gap": 0.0025607638888889284,
+        "cpu_close": false,
+        "cpu_ratio": 1.7049461464064894,
+        "eligible": true,
+        "saving_ms": 628.8736979166667,
+        "simultaneous_95_ms": [
+          621.472519383286,
+          635.2006577000473
+        ],
+        "tight": {
+          "saving_ms": 333.0729166666667,
+          "simultaneous_95_ms": [
+            322.27737889145357,
+            343.3919270833333
+          ]
+        }
+      }
+    },
+    "independent-licensed": {
+      "bocpd": {
+        "coverage_gap": 0.001128472222222232,
+        "cpu_close": true,
+        "cpu_ratio": 1.05795434615482,
+        "eligible": true,
+        "saving_ms": -2.6692708333333335,
+        "simultaneous_95_ms": [
+          -10.29238614169034,
+          4.9450036251183604
+        ],
+        "tight": {
+          "saving_ms": -0.87890625,
+          "simultaneous_95_ms": [
+            -3.7168653083570073,
+            1.6660840583570053
+          ]
+        }
+      },
+      "discount": {
+        "coverage_gap": 0.003515625000000022,
+        "cpu_close": false,
+        "cpu_ratio": 1.3642230257523609,
+        "eligible": true,
+        "saving_ms": 7.552083333333333,
+        "simultaneous_95_ms": [
+          0.6125617749763258,
+          14.192708333333334
+        ],
+        "tight": {
+          "saving_ms": 4.459635416666666,
+          "simultaneous_95_ms": [
+            2.586383241595644,
+            6.8359375
+          ]
+        }
+      },
+      "fixed12": {
+        "coverage_gap": 0.008289930555555602,
+        "cpu_close": true,
+        "cpu_ratio": 1.0135126568998107,
+        "eligible": true,
+        "saving_ms": 528.1901041666666,
+        "simultaneous_95_ms": [
+          517.0453343246922,
+          538.57421875
+        ],
+        "tight": {
+          "saving_ms": 4.459635416666666,
+          "simultaneous_95_ms": [
+            2.586383241595644,
+            6.8359375
+          ]
+        }
+      },
+      "fixed24": {
+        "coverage_gap": 0.009505208333333348,
+        "cpu_close": true,
+        "cpu_ratio": 0.8717291566368207,
+        "eligible": true,
+        "saving_ms": 528.1901041666666,
+        "simultaneous_95_ms": [
+          517.0453343246922,
+          538.57421875
+        ],
+        "tight": {
+          "saving_ms": 4.459635416666666,
+          "simultaneous_95_ms": [
+            2.586383241595644,
+            6.8359375
+          ]
+        }
+      },
+      "fixed4": {
+        "coverage_gap": 0.01041666666666674,
+        "cpu_close": true,
+        "cpu_ratio": 1.1627501577687644,
+        "eligible": true,
+        "saving_ms": 528.1901041666666,
+        "simultaneous_95_ms": [
+          517.0453343246922,
+          538.57421875
+        ],
+        "tight": {
+          "saving_ms": 4.459635416666666,
+          "simultaneous_95_ms": [
+            2.586383241595644,
+            6.8359375
+          ]
+        }
+      },
+      "gnu": {
+        "coverage_gap": 0.008159722222222276,
+        "cpu_close": false,
+        "cpu_ratio": 1.34671254762173,
+        "eligible": true,
+        "saving_ms": 522.6888020833334,
+        "simultaneous_95_ms": [
+          510.93750000000006,
+          533.5405014500474
+        ],
+        "tight": {
+          "saving_ms": 4.459635416666666,
+          "simultaneous_95_ms": [
+            2.586383241595644,
+            6.8359375
+          ]
+        }
+      },
+      "kalman": {
+        "coverage_gap": 0.0023003472222222765,
+        "cpu_close": false,
+        "cpu_ratio": 1.3916944114667567,
+        "eligible": true,
+        "saving_ms": -40.49479166666667,
+        "simultaneous_95_ms": [
+          -47.283408425071016,
+          -34.330592299952656
+        ],
+        "tight": {
+          "saving_ms": 4.459635416666666,
+          "simultaneous_95_ms": [
+            2.586383241595644,
+            6.8359375
+          ]
+        }
+      },
+      "monas": {
+        "coverage_gap": 0.007204861111111183,
+        "cpu_close": false,
+        "cpu_ratio": 2.2783364951011684,
+        "eligible": true,
+        "saving_ms": 62.272135416666664,
+        "simultaneous_95_ms": [
+          53.483072916666664,
+          70.79194040009469
+        ],
+        "tight": {
+          "saving_ms": 4.459635416666666,
+          "simultaneous_95_ms": [
+            2.586383241595644,
+            6.8359375
+          ]
+        }
+      },
+      "single": {
+        "coverage_gap": 0.009375000000000022,
+        "cpu_close": false,
+        "cpu_ratio": 1.4179096463564442,
+        "eligible": true,
+        "saving_ms": 528.1901041666666,
+        "simultaneous_95_ms": [
+          517.0453343246922,
+          538.57421875
+        ],
+        "tight": {
+          "saving_ms": 4.459635416666666,
+          "simultaneous_95_ms": [
+            2.586383241595644,
+            6.8359375
+          ]
+        }
+      }
+    },
+    "independent-synthetic": {
+      "bocpd": {
+        "coverage_gap": 0.0031250000000000444,
+        "cpu_close": true,
+        "cpu_ratio": 1.060514285203063,
+        "eligible": true,
+        "saving_ms": -1.4322916666666665,
+        "simultaneous_95_ms": [
+          -9.028782700047348,
+          7.087513316761355
+        ],
+        "tight": {
+          "saving_ms": -1.3671875,
+          "simultaneous_95_ms": [
+            -3.8470736416903404,
+            1.2369791666666665
+          ]
+        }
+      },
+      "discount": {
+        "coverage_gap": 0.0019965277777778123,
+        "cpu_close": false,
+        "cpu_ratio": 1.4092630363350438,
+        "eligible": true,
+        "saving_ms": 9.733072916666666,
+        "simultaneous_95_ms": [
+          2.4354784416429927,
+          17.08984375
+        ],
+        "tight": {
+          "saving_ms": 4.817708333333334,
+          "simultaneous_95_ms": [
+            2.5923110499526514,
+            7.362698641690339
+          ]
+        }
+      },
+      "fixed12": {
+        "coverage_gap": 0.0028645833333333925,
+        "cpu_close": true,
+        "cpu_ratio": 1.0903207977866771,
+        "eligible": true,
+        "saving_ms": 529.296875,
+        "simultaneous_95_ms": [
+          519.0813469164299,
+          538.3966896750709
+        ],
+        "tight": {
+          "saving_ms": 4.817708333333334,
+          "simultaneous_95_ms": [
+            2.5923110499526514,
+            7.362698641690339
+          ]
+        }
+      },
+      "fixed24": {
+        "coverage_gap": 0.000564236111111116,
+        "cpu_close": true,
+        "cpu_ratio": 0.9435312568275203,
+        "eligible": true,
+        "saving_ms": 529.296875,
+        "simultaneous_95_ms": [
+          519.0813469164299,
+          538.3966896750709
+        ],
+        "tight": {
+          "saving_ms": 4.817708333333334,
+          "simultaneous_95_ms": [
+            2.5923110499526514,
+            7.362698641690339
+          ]
+        }
+      },
+      "fixed4": {
+        "coverage_gap": 0.004904513888888906,
+        "cpu_close": false,
+        "cpu_ratio": 1.2592123117836456,
+        "eligible": true,
+        "saving_ms": 529.296875,
+        "simultaneous_95_ms": [
+          519.0813469164299,
+          538.3966896750709
+        ],
+        "tight": {
+          "saving_ms": 4.817708333333334,
+          "simultaneous_95_ms": [
+            2.5923110499526514,
+            7.362698641690339
+          ]
+        }
+      },
+      "gnu": {
+        "coverage_gap": 0.008854166666666718,
+        "cpu_close": false,
+        "cpu_ratio": 1.389133903102428,
+        "eligible": true,
+        "saving_ms": 525.8463541666667,
+        "simultaneous_95_ms": [
+          515.7759047999526,
+          534.966865308357
+        ],
+        "tight": {
+          "saving_ms": 4.817708333333334,
+          "simultaneous_95_ms": [
+            2.5923110499526514,
+            7.362698641690339
+          ]
+        }
+      },
+      "kalman": {
+        "coverage_gap": 0.0028211805555555802,
+        "cpu_close": false,
+        "cpu_ratio": 1.4297757690975892,
+        "eligible": true,
+        "saving_ms": -38.411458333333336,
+        "simultaneous_95_ms": [
+          -45.18821947502367,
+          -32.318290941643
+        ],
+        "tight": {
+          "saving_ms": 4.817708333333334,
+          "simultaneous_95_ms": [
+            2.5923110499526514,
+            7.362698641690339
+          ]
+        }
+      },
+      "monas": {
+        "coverage_gap": 0.007508680555555647,
+        "cpu_close": false,
+        "cpu_ratio": 2.331803929407071,
+        "eligible": true,
+        "saving_ms": 57.16145833333333,
+        "simultaneous_95_ms": [
+          48.17115552497633,
+          66.67571096709277
+        ],
+        "tight": {
+          "saving_ms": 4.817708333333334,
+          "simultaneous_95_ms": [
+            2.5923110499526514,
+            7.362698641690339
+          ]
+        }
+      },
+      "single": {
+        "coverage_gap": 0.004644097222222254,
+        "cpu_close": false,
+        "cpu_ratio": 1.4544882777178985,
+        "eligible": true,
+        "saving_ms": 529.296875,
+        "simultaneous_95_ms": [
+          519.0813469164299,
+          538.3966896750709
+        ],
+        "tight": {
+          "saving_ms": 4.817708333333334,
+          "simultaneous_95_ms": [
+            2.5923110499526514,
+            7.362698641690339
+          ]
+        }
+      }
+    }
+  },
+  "platform": "Linux x86_64",
+  "python": "3.12.3",
+  "rate_hz": 8192,
+  "rss_budget_mib": 512,
+  "schema": 1,
+  "scores": {
+    "continuous-licensed": {
+      "adaptive": {
+        "abstentions": 0,
+        "acquire_s": 0.27317708333333335,
+        "bias_hz": -0.0030162581318550702,
+        "confirmed_s": 0.26910807291666666,
+        "coverage": 0.947265625,
+        "coverage_after_step": 0.9484375,
+        "coverage_at_width_stop": 0.9520833333333333,
+        "coverage_first_epoch": 0.9394965277777778,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 51.571334982638895,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 19386.260509206775,
+        "k": 2.263640790276854,
+        "mean_width_hz": 0.41423182824281496,
+        "missed_coverage": 1215,
+        "peak_mib_upper": 226.40234375,
+        "reacquire_s": 0.2650390625,
+        "rmse_hz": 0.12508664411394577,
+        "samples_s": 4962882.690356934,
+        "stationary": {
+          "confirmed_s": 0.27122395833333335,
+          "coverage": 0.93828125,
+          "k": 2.25622502925978,
+          "mean_width_hz": 0.41616692167597485,
+          "unconfirmed": 4
+        },
+        "tight": {
+          "acquire_s": 0.7805989583333334,
+          "confirmed_s": 0.7806640625,
+          "coverage_at_width_stop": 0.9090909090909091,
+          "reacquire_s": 0.7807291666666667,
+          "unconfirmed": 950,
+          "width_stop_s": 0.7806315104166667,
+          "width_stops": 11
+        },
+        "trials": 480,
+        "unconfirmed": 6,
+        "wall_s": 1.1884705659999781,
+        "width_stop_s": 0.2584635416666667,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "bocpd": {
+        "abstentions": 0,
+        "acquire_s": 0.26881510416666665,
+        "bias_hz": -0.0037943821664026163,
+        "confirmed_s": 0.2618489583333333,
+        "coverage": 0.9482204861111111,
+        "coverage_after_step": 0.9375,
+        "coverage_at_width_stop": 0.940625,
+        "coverage_first_epoch": 0.9428819444444444,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 49.673869618055555,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 20129.177722487097,
+        "k": 2.140885223545535,
+        "mean_width_hz": 0.44723185287058326,
+        "missed_coverage": 1193,
+        "peak_mib_upper": 226.40234375,
+        "reacquire_s": 0.2548828125,
+        "rmse_hz": 0.13272174090353822,
+        "samples_s": 5153069.496956697,
+        "stationary": {
+          "confirmed_s": 0.265625,
+          "coverage": 0.9401041666666666,
+          "k": 2.1121071089446346,
+          "mean_width_hz": 0.4501113684321991,
+          "unconfirmed": 6
+        },
+        "tight": {
+          "acquire_s": 0.77890625,
+          "confirmed_s": 0.778515625,
+          "coverage_at_width_stop": 0.9761904761904762,
+          "reacquire_s": 0.778125,
+          "unconfirmed": 919,
+          "width_stop_s": 0.7783854166666667,
+          "width_stops": 42
+        },
+        "trials": 480,
+        "unconfirmed": 9,
+        "wall_s": 1.1446071130000064,
+        "width_stop_s": 0.24485677083333332,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "coherent": {
+        "abstentions": 0,
+        "acquire_s": 0.14973958333333334,
+        "bias_hz": -0.004083110028098481,
+        "confirmed_s": 0.148828125,
+        "coverage": 0.9526909722222222,
+        "coverage_after_step": 0.95,
+        "coverage_at_width_stop": 0.9479166666666666,
+        "coverage_first_epoch": 0.9538194444444444,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 61.049346440972215,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 16377.473537489159,
+        "k": 1.9814340472627083,
+        "mean_width_hz": 0.27669527615664985,
+        "missed_coverage": 1090,
+        "peak_mib_upper": 226.40234375,
+        "reacquire_s": 0.14791666666666667,
+        "rmse_hz": 0.09289970652507681,
+        "samples_s": 4192633.2255972247,
+        "stationary": {
+          "confirmed_s": 0.1484375,
+          "coverage": 0.9519965277777778,
+          "k": 1.962060942855234,
+          "mean_width_hz": 0.27548389304782095,
+          "unconfirmed": 0
+        },
+        "tight": {
+          "acquire_s": 0.44635416666666666,
+          "confirmed_s": 0.44680989583333336,
+          "coverage_at_width_stop": 0.9552083333333333,
+          "reacquire_s": 0.447265625,
+          "unconfirmed": 16,
+          "width_stop_s": 0.4361979166666667,
+          "width_stops": 960
+        },
+        "trials": 480,
+        "unconfirmed": 1,
+        "wall_s": 1.4068103940000185,
+        "width_stop_s": 0.13974609375,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "discount": {
+        "abstentions": 0,
+        "acquire_s": 0.27981770833333336,
+        "bias_hz": -0.004325841195290289,
+        "confirmed_s": 0.27692057291666666,
+        "coverage": 0.9478732638888889,
+        "coverage_after_step": 0.9453125,
+        "coverage_at_width_stop": 0.9530761209593326,
+        "coverage_first_epoch": 0.9419270833333333,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 37.65513515625,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 26553.555496705172,
+        "k": 2.2500100530554197,
+        "mean_width_hz": 0.444883841458495,
+        "missed_coverage": 1201,
+        "peak_mib_upper": 226.40234375,
+        "reacquire_s": 0.2740234375,
+        "rmse_hz": 0.13860291250045295,
+        "samples_s": 6797710.207156524,
+        "stationary": {
+          "confirmed_s": 0.28001302083333335,
+          "coverage": 0.9419270833333333,
+          "k": 2.2504197873947094,
+          "mean_width_hz": 0.4477157579029709,
+          "unconfirmed": 3
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 7,
+        "wall_s": 0.8676804130000164,
+        "width_stop_s": 0.26656901041666664,
+        "width_stops": 959,
+        "within_budget": true
+      },
+      "fixed12": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": 0.011052009458915293,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9460503472222223,
+        "coverage_after_step": 0.43125,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 1.0,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 49.44390243055556,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 20222.163638801565,
+        "k": 46.29789771068726,
+        "mean_width_hz": 7.718121642190711,
+        "missed_coverage": 1243,
+        "peak_mib_upper": 226.40234375,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 1.2415433353211138,
+        "samples_s": 5176873.891533201,
+        "stationary": {
+          "confirmed_s": 0.256640625,
+          "coverage": 0.9438368055555556,
+          "k": 2.2361080582072708,
+          "mean_width_hz": 0.4282103723678843,
+          "unconfirmed": 0
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 1.1393439599999908,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      },
+      "fixed24": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": 0.020185650038330345,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9487413194444444,
+        "coverage_after_step": 0.553125,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 1.0,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 56.62163059895834,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 17658.561504455633,
+        "k": 81.96496372051895,
+        "mean_width_hz": 11.402897881957802,
+        "missed_coverage": 1181,
+        "peak_mib_upper": 226.40234375,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 1.806646635563544,
+        "samples_s": 4520591.745140642,
+        "stationary": {
+          "confirmed_s": 0.261328125,
+          "coverage": 0.9385416666666667,
+          "k": 2.2457882987888693,
+          "mean_width_hz": 0.40089764338083744,
+          "unconfirmed": 5
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 1.3047495399999889,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      },
+      "fixed4": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": 0.003177578793977521,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9493055555555555,
+        "coverage_after_step": 0.39166666666666666,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 1.0,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 42.246930034722226,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 23666.98043905544,
+        "k": 7.352182173065515,
+        "mean_width_hz": 1.9241477321725435,
+        "missed_coverage": 1168,
+        "peak_mib_upper": 226.40234375,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 0.6459834784809625,
+        "samples_s": 6058746.992398192,
+        "stationary": {
+          "confirmed_s": 0.6243489583333334,
+          "coverage": 0.9488715277777777,
+          "k": 2.2119341875838874,
+          "mean_width_hz": 0.601257746304196,
+          "unconfirmed": 281
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 0.9735082200000136,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      },
+      "gnu": {
+        "abstentions": 0,
+        "acquire_s": 0.7743489583333333,
+        "bias_hz": -0.004525172783440253,
+        "confirmed_s": 0.77685546875,
+        "coverage": 0.9499565972222223,
+        "coverage_after_step": 0.9328125,
+        "coverage_at_width_stop": 0.9642857142857143,
+        "coverage_first_epoch": 0.9534722222222223,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 39.09794236111111,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 22161.6587565276,
+        "k": 3.856303330064578,
+        "mean_width_hz": 1.2071230949811387,
+        "missed_coverage": 1153,
+        "peak_mib_upper": 226.40234375,
+        "reacquire_s": 0.7793619791666667,
+        "rmse_hz": 0.3638991123672775,
+        "samples_s": 5673384.641671065,
+        "stationary": {
+          "confirmed_s": 0.7714192708333333,
+          "coverage": 0.9502604166666667,
+          "k": 3.774310230352956,
+          "mean_width_hz": 1.1518682022679874,
+          "unconfirmed": 452
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 932,
+        "wall_s": 1.0396333709999794,
+        "width_stop_s": 0.7767578125,
+        "width_stops": 28,
+        "within_budget": true
+      },
+      "kalman": {
+        "abstentions": 0,
+        "acquire_s": 0.2232421875,
+        "bias_hz": -0.0029963416535175418,
+        "confirmed_s": 0.2208984375,
+        "coverage": 0.9493923611111111,
+        "coverage_after_step": 0.9229166666666667,
+        "coverage_at_width_stop": 0.925,
+        "coverage_first_epoch": 0.9436631944444445,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 37.10041236979167,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 26951.344989558856,
+        "k": 2.048406518578578,
+        "mean_width_hz": 0.40554900058747956,
+        "missed_coverage": 1166,
+        "peak_mib_upper": 226.40234375,
+        "reacquire_s": 0.2185546875,
+        "rmse_hz": 0.12411691058541487,
+        "samples_s": 6899544.317327067,
+        "stationary": {
+          "confirmed_s": 0.2263671875,
+          "coverage": 0.9451388888888889,
+          "k": 2.064926994618854,
+          "mean_width_hz": 0.4107470454731288,
+          "unconfirmed": 0
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 0,
+        "wall_s": 0.8548738480000111,
+        "width_stop_s": 0.20882161458333334,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "monas": {
+        "abstentions": 0,
+        "acquire_s": 0.3382161458333333,
+        "bias_hz": -0.005033288645885039,
+        "confirmed_s": 0.3333658854166667,
+        "coverage": 0.9514322916666667,
+        "coverage_after_step": 0.9416666666666667,
+        "coverage_at_width_stop": 0.9520833333333333,
+        "coverage_first_epoch": 0.9481770833333333,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 22.920356770833333,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 43622.77175558685,
+        "k": 2.2364496351350156,
+        "mean_width_hz": 0.4721775419196899,
+        "missed_coverage": 1119,
+        "peak_mib_upper": 306.02734375,
+        "reacquire_s": 0.328515625,
+        "rmse_hz": 0.14614480233242536,
+        "samples_s": 11167429.569430234,
+        "stationary": {
+          "confirmed_s": 0.3353515625,
+          "coverage": 0.9472222222222222,
+          "k": 2.228459360270095,
+          "mean_width_hz": 0.4745588596745844,
+          "unconfirmed": 6
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 10,
+        "wall_s": 0.5281645130000072,
+        "width_stop_s": 0.32083333333333336,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "phase_fixed4": {
+        "abstentions": 0,
+        "acquire_s": 0.22584635416666668,
+        "bias_hz": -0.0017555516239818698,
+        "confirmed_s": 0.224609375,
+        "coverage": 0.949609375,
+        "coverage_after_step": 0.9473958333333333,
+        "coverage_at_width_stop": 0.9526813880126183,
+        "coverage_first_epoch": 0.9505208333333334,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 55.09764739583333,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 18147.35646359643,
+        "k": 1.9602969534197703,
+        "mean_width_hz": 0.6452112182961304,
+        "missed_coverage": 1161,
+        "peak_mib_upper": 226.40234375,
+        "reacquire_s": 0.22337239583333332,
+        "rmse_hz": 0.194466391685171,
+        "samples_s": 4645723.254680686,
+        "stationary": {
+          "confirmed_s": 0.22819010416666666,
+          "coverage": 0.9525173611111111,
+          "k": 1.9755706289416082,
+          "mean_width_hz": 0.650974097912576,
+          "unconfirmed": 4
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 12,
+        "wall_s": 1.2696064049999904,
+        "width_stop_s": 0.21149088541666666,
+        "width_stops": 951,
+        "within_budget": true
+      },
+      "phase_kalman": {
+        "abstentions": 0,
+        "acquire_s": 0.13717447916666667,
+        "bias_hz": -0.003203002955555735,
+        "confirmed_s": 0.136328125,
+        "coverage": 0.9534722222222223,
+        "coverage_after_step": 0.934375,
+        "coverage_at_width_stop": 0.9145833333333333,
+        "coverage_first_epoch": 0.9522569444444444,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 60.789925390625,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 16448.23700621108,
+        "k": 2.013058318104813,
+        "mean_width_hz": 0.30243689807691143,
+        "missed_coverage": 1072,
+        "peak_mib_upper": 226.40234375,
+        "reacquire_s": 0.13548177083333332,
+        "rmse_hz": 0.09629227014068749,
+        "samples_s": 4210748.673590036,
+        "stationary": {
+          "confirmed_s": 0.13756510416666667,
+          "coverage": 0.9537326388888889,
+          "k": 2.02432728880106,
+          "mean_width_hz": 0.3053745681438702,
+          "unconfirmed": 0
+        },
+        "tight": {
+          "acquire_s": 0.7323567708333333,
+          "confirmed_s": 0.7357421875,
+          "coverage_at_width_stop": 0.9696969696969697,
+          "reacquire_s": 0.7391276041666667,
+          "unconfirmed": 798,
+          "width_stop_s": 0.7341796875,
+          "width_stops": 165
+        },
+        "trials": 480,
+        "unconfirmed": 0,
+        "wall_s": 1.400758025999977,
+        "width_stop_s": 0.12542317708333334,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "phase_white": {
+        "abstentions": 0,
+        "acquire_s": 0.16438802083333334,
+        "bias_hz": -0.0037078138930811077,
+        "confirmed_s": 0.16451822916666667,
+        "coverage": 0.9555989583333333,
+        "coverage_after_step": 0.9755208333333333,
+        "coverage_at_width_stop": 0.9552083333333333,
+        "coverage_first_epoch": 0.9561631944444444,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 59.80432617187499,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 16718.637125843044,
+        "k": 2.6255366612897455,
+        "mean_width_hz": 0.30306005303066286,
+        "missed_coverage": 1023,
+        "peak_mib_upper": 226.40234375,
+        "reacquire_s": 0.1646484375,
+        "rmse_hz": 0.09298890323594876,
+        "samples_s": 4279971.104215819,
+        "stationary": {
+          "confirmed_s": 0.16360677083333333,
+          "coverage": 0.9553819444444445,
+          "k": 2.6154498493704503,
+          "mean_width_hz": 0.3036965666980181,
+          "unconfirmed": 1
+        },
+        "tight": {
+          "acquire_s": 0.4455078125,
+          "confirmed_s": 0.44326171875,
+          "coverage_at_width_stop": 0.9583333333333334,
+          "reacquire_s": 0.441015625,
+          "unconfirmed": 18,
+          "width_stop_s": 0.43219401041666666,
+          "width_stops": 960
+        },
+        "trials": 480,
+        "unconfirmed": 3,
+        "wall_s": 1.3781027619999975,
+        "width_stop_s": 0.15634765625,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "single": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": -0.0013493676405405583,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9447482638888889,
+        "coverage_after_step": 0.9479166666666666,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 0.9434027777777778,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 35.63735056423611,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 28056.05645378374,
+        "k": 2.186634904686371,
+        "mean_width_hz": 1.2165150333057357,
+        "missed_coverage": 1273,
+        "peak_mib_upper": 226.40234375,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 0.33404136558848924,
+        "samples_s": 7182350.452168638,
+        "stationary": {
+          "confirmed_s": 0.78125,
+          "coverage": 0.9441840277777778,
+          "k": 2.1944127554034916,
+          "mean_width_hz": 1.2223035106038402,
+          "unconfirmed": 480
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 0.8212130609999804,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      }
+    },
+    "continuous-synthetic": {
+      "adaptive": {
+        "abstentions": 0,
+        "acquire_s": 0.27024739583333335,
+        "bias_hz": 0.0013602438400205949,
+        "confirmed_s": 0.2677083333333333,
+        "coverage": 0.9507378472222222,
+        "coverage_after_step": 0.9557291666666666,
+        "coverage_at_width_stop": 0.946875,
+        "coverage_first_epoch": 0.9506076388888889,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 51.58719626736111,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 19382.006832066534,
+        "k": 2.263640790276854,
+        "mean_width_hz": 0.41414258065427373,
+        "missed_coverage": 1135,
+        "peak_mib_upper": 225.52734375,
+        "reacquire_s": 0.26516927083333336,
+        "rmse_hz": 0.12403523450439771,
+        "samples_s": 4961793.749009033,
+        "stationary": {
+          "confirmed_s": 0.2694010416666667,
+          "coverage": 0.9499131944444444,
+          "k": 2.25622502925978,
+          "mean_width_hz": 0.41565262195423247,
+          "unconfirmed": 4
+        },
+        "tight": {
+          "acquire_s": 0.78046875,
+          "confirmed_s": 0.7802083333333333,
+          "coverage_at_width_stop": 0.9,
+          "reacquire_s": 0.7799479166666666,
+          "unconfirmed": 942,
+          "width_stop_s": 0.7800455729166667,
+          "width_stops": 20
+        },
+        "trials": 480,
+        "unconfirmed": 6,
+        "wall_s": 1.1887313940000013,
+        "width_stop_s": 0.25540364583333336,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "bocpd": {
+        "abstentions": 0,
+        "acquire_s": 0.2639973958333333,
+        "bias_hz": 0.0014462819217510707,
+        "confirmed_s": 0.25810546875,
+        "coverage": 0.9508680555555555,
+        "coverage_after_step": 0.9411458333333333,
+        "coverage_at_width_stop": 0.9395833333333333,
+        "coverage_first_epoch": 0.9506944444444444,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 49.30911176215278,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 20277.24248121393,
+        "k": 2.140885223545535,
+        "mean_width_hz": 0.44908511298793047,
+        "missed_coverage": 1132,
+        "peak_mib_upper": 225.52734375,
+        "reacquire_s": 0.25221354166666665,
+        "rmse_hz": 0.12991978723181377,
+        "samples_s": 5190974.075190766,
+        "stationary": {
+          "confirmed_s": 0.2583984375,
+          "coverage": 0.9486111111111111,
+          "k": 2.1121071089446346,
+          "mean_width_hz": 0.45160559441644904,
+          "unconfirmed": 3
+        },
+        "tight": {
+          "acquire_s": 0.7793619791666667,
+          "confirmed_s": 0.77861328125,
+          "coverage_at_width_stop": 0.8947368421052632,
+          "reacquire_s": 0.7778645833333333,
+          "unconfirmed": 926,
+          "width_stop_s": 0.7783854166666667,
+          "width_stops": 38
+        },
+        "trials": 480,
+        "unconfirmed": 6,
+        "wall_s": 1.1362491730000102,
+        "width_stop_s": 0.24020182291666667,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "coherent": {
+        "abstentions": 0,
+        "acquire_s": 0.1541015625,
+        "bias_hz": -0.0012815217796433823,
+        "confirmed_s": 0.15237630208333333,
+        "coverage": 0.9496961805555556,
+        "coverage_after_step": 0.9489583333333333,
+        "coverage_at_width_stop": 0.9552083333333333,
+        "coverage_first_epoch": 0.9446180555555556,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 62.24523980034722,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 16063.442017645437,
+        "k": 1.9814340472627083,
+        "mean_width_hz": 0.27876223816263046,
+        "missed_coverage": 1159,
+        "peak_mib_upper": 225.52734375,
+        "reacquire_s": 0.15065104166666668,
+        "rmse_hz": 0.0928933109326851,
+        "samples_s": 4112241.156517232,
+        "stationary": {
+          "confirmed_s": 0.15319010416666667,
+          "coverage": 0.9426215277777777,
+          "k": 1.962060942855234,
+          "mean_width_hz": 0.27718983869139946,
+          "unconfirmed": 1
+        },
+        "tight": {
+          "acquire_s": 0.45065104166666664,
+          "confirmed_s": 0.44817708333333334,
+          "coverage_at_width_stop": 0.9479166666666666,
+          "reacquire_s": 0.445703125,
+          "unconfirmed": 17,
+          "width_stop_s": 0.4366861979166667,
+          "width_stops": 960
+        },
+        "trials": 480,
+        "unconfirmed": 2,
+        "wall_s": 1.4343127690000017,
+        "width_stop_s": 0.14248046875,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "discount": {
+        "abstentions": 0,
+        "acquire_s": 0.27532552083333334,
+        "bias_hz": 0.0007187420329210993,
+        "confirmed_s": 0.275,
+        "coverage": 0.95078125,
+        "coverage_after_step": 0.9489583333333333,
+        "coverage_at_width_stop": 0.94375,
+        "coverage_first_epoch": 0.9506076388888889,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 39.54799943576389,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 25282.94049271407,
+        "k": 2.2500100530554197,
+        "mean_width_hz": 0.44655894717184547,
+        "missed_coverage": 1134,
+        "peak_mib_upper": 225.52734375,
+        "reacquire_s": 0.27467447916666665,
+        "rmse_hz": 0.13608662629701992,
+        "samples_s": 6472432.766134802,
+        "stationary": {
+          "confirmed_s": 0.275390625,
+          "coverage": 0.9506076388888889,
+          "k": 2.2504197873947094,
+          "mean_width_hz": 0.449724944125682,
+          "unconfirmed": 1
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 3,
+        "wall_s": 0.9112864069999915,
+        "width_stop_s": 0.26311848958333334,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "fixed12": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": 0.01331991377395102,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9445746527777777,
+        "coverage_after_step": 0.42916666666666664,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 1.0,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 49.82176549479166,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 20068.573828995774,
+        "k": 46.29789771068726,
+        "mean_width_hz": 7.7521387892502815,
+        "missed_coverage": 1277,
+        "peak_mib_upper": 225.52734375,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 1.2617133782188503,
+        "samples_s": 5137554.900222918,
+        "stationary": {
+          "confirmed_s": 0.2556640625,
+          "coverage": 0.9475694444444445,
+          "k": 2.2361080582072708,
+          "mean_width_hz": 0.4311852444012716,
+          "unconfirmed": 0
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 1.148063644000004,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      },
+      "fixed24": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": 0.024787422241730302,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9430989583333333,
+        "coverage_after_step": 0.5119791666666667,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 1.0,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 56.70134197048611,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 17634.891653265506,
+        "k": 81.96496372051895,
+        "mean_width_hz": 11.454428959034656,
+        "missed_coverage": 1311,
+        "peak_mib_upper": 225.52734375,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 1.8228746475476787,
+        "samples_s": 4514532.2632359695,
+        "stationary": {
+          "confirmed_s": 0.26002604166666665,
+          "coverage": 0.9498263888888889,
+          "k": 2.2457882987888693,
+          "mean_width_hz": 0.40313171946953835,
+          "unconfirmed": 5
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 1.3065007969999982,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      },
+      "fixed4": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": 0.0041033019560951945,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9482638888888889,
+        "coverage_after_step": 0.37916666666666665,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 1.0,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 42.32018936631945,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 23626.67335914076,
+        "k": 7.352182173065515,
+        "mean_width_hz": 1.9347026579385822,
+        "missed_coverage": 1192,
+        "peak_mib_upper": 225.52734375,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 0.6722703998796848,
+        "samples_s": 6048428.379940035,
+        "stationary": {
+          "confirmed_s": 0.5870442708333333,
+          "coverage": 0.9501736111111111,
+          "k": 2.2119341875838874,
+          "mean_width_hz": 0.6066243949957569,
+          "unconfirmed": 249
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 0.9751690239999959,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      },
+      "gnu": {
+        "abstentions": 0,
+        "acquire_s": 0.7744791666666667,
+        "bias_hz": 0.0035351964878457473,
+        "confirmed_s": 0.7755859375,
+        "coverage": 0.9563368055555556,
+        "coverage_after_step": 0.9489583333333333,
+        "coverage_at_width_stop": 0.972972972972973,
+        "coverage_first_epoch": 0.9589409722222222,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 38.426913671875,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 21833.907007394333,
+        "k": 3.856303330064578,
+        "mean_width_hz": 1.2071529131280412,
+        "missed_coverage": 1006,
+        "peak_mib_upper": 225.52734375,
+        "reacquire_s": 0.7766927083333334,
+        "rmse_hz": 0.36222191225175304,
+        "samples_s": 5589480.193892949,
+        "stationary": {
+          "confirmed_s": 0.7735026041666667,
+          "coverage": 0.9559895833333333,
+          "k": 3.774310230352956,
+          "mean_width_hz": 1.174476011275187,
+          "unconfirmed": 458
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 924,
+        "wall_s": 1.0552394489999983,
+        "width_stop_s": 0.7755533854166666,
+        "width_stops": 37,
+        "within_budget": true
+      },
+      "kalman": {
+        "abstentions": 0,
+        "acquire_s": 0.226171875,
+        "bias_hz": 0.0016823620430431758,
+        "confirmed_s": 0.22174479166666666,
+        "coverage": 0.9496527777777778,
+        "coverage_after_step": 0.9260416666666667,
+        "coverage_at_width_stop": 0.9270833333333334,
+        "coverage_first_epoch": 0.9489583333333333,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 38.35893563368055,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 26066.66536997071,
+        "k": 2.048406518578578,
+        "mean_width_hz": 0.4076870802464004,
+        "missed_coverage": 1160,
+        "peak_mib_upper": 225.52734375,
+        "reacquire_s": 0.21731770833333333,
+        "rmse_hz": 0.1247134879040092,
+        "samples_s": 6673066.334712502,
+        "stationary": {
+          "confirmed_s": 0.22858072916666666,
+          "coverage": 0.9505208333333334,
+          "k": 2.064926994618854,
+          "mean_width_hz": 0.41314164178102714,
+          "unconfirmed": 0
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 0,
+        "wall_s": 0.8838875120000012,
+        "width_stop_s": 0.20983072916666667,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "monas": {
+        "abstentions": 0,
+        "acquire_s": 0.33059895833333336,
+        "bias_hz": 0.0010977588203311228,
+        "confirmed_s": 0.3260416666666667,
+        "coverage": 0.9580295138888889,
+        "coverage_after_step": 0.9588541666666667,
+        "coverage_at_width_stop": 0.9520833333333333,
+        "coverage_first_epoch": 0.9541666666666667,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 22.11811857638889,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 45202.85141548766,
+        "k": 2.2364496351350156,
+        "mean_width_hz": 0.4724279390163883,
+        "missed_coverage": 967,
+        "peak_mib_upper": 305.0625,
+        "reacquire_s": 0.321484375,
+        "rmse_hz": 0.144958797896815,
+        "samples_s": 11571929.962364841,
+        "stationary": {
+          "confirmed_s": 0.32916666666666666,
+          "coverage": 0.9534722222222223,
+          "k": 2.228459360270095,
+          "mean_width_hz": 0.47499925197708964,
+          "unconfirmed": 5
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 7,
+        "wall_s": 0.5097023589999878,
+        "width_stop_s": 0.3157552083333333,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "phase_fixed4": {
+        "abstentions": 0,
+        "acquire_s": 0.23854166666666668,
+        "bias_hz": 0.0013939116476340341,
+        "confirmed_s": 0.23069661458333332,
+        "coverage": 0.9483506944444444,
+        "coverage_after_step": 0.9473958333333333,
+        "coverage_at_width_stop": 0.946652719665272,
+        "coverage_first_epoch": 0.9480902777777778,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 55.059475954861114,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 18159.988706000542,
+        "k": 1.9602969534197703,
+        "mean_width_hz": 0.6496059219955049,
+        "missed_coverage": 1190,
+        "peak_mib_upper": 225.52734375,
+        "reacquire_s": 0.2228515625,
+        "rmse_hz": 0.19651410977170664,
+        "samples_s": 4648957.108736139,
+        "stationary": {
+          "confirmed_s": 0.24778645833333332,
+          "coverage": 0.9500868055555556,
+          "k": 1.9755706289416082,
+          "mean_width_hz": 0.6568764887601429,
+          "unconfirmed": 7
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 9,
+        "wall_s": 1.268723255999987,
+        "width_stop_s": 0.21451822916666666,
+        "width_stops": 956,
+        "within_budget": true
+      },
+      "phase_kalman": {
+        "abstentions": 0,
+        "acquire_s": 0.142578125,
+        "bias_hz": -0.0004450044144448384,
+        "confirmed_s": 0.141015625,
+        "coverage": 0.9487413194444444,
+        "coverage_after_step": 0.9296875,
+        "coverage_at_width_stop": 0.915625,
+        "coverage_first_epoch": 0.9467881944444444,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 59.09631605902778,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 16919.737036355364,
+        "k": 2.013058318104813,
+        "mean_width_hz": 0.30428434676231486,
+        "missed_coverage": 1181,
+        "peak_mib_upper": 225.52734375,
+        "reacquire_s": 0.139453125,
+        "rmse_hz": 0.09647146676657908,
+        "samples_s": 4331452.681306973,
+        "stationary": {
+          "confirmed_s": 0.14264322916666666,
+          "coverage": 0.9478298611111111,
+          "k": 2.02432728880106,
+          "mean_width_hz": 0.30692277695744213,
+          "unconfirmed": 0
+        },
+        "tight": {
+          "acquire_s": 0.7406901041666667,
+          "confirmed_s": 0.7405924479166667,
+          "coverage_at_width_stop": 0.9363057324840764,
+          "reacquire_s": 0.7404947916666667,
+          "unconfirmed": 812,
+          "width_stop_s": 0.7377604166666667,
+          "width_stops": 157
+        },
+        "trials": 480,
+        "unconfirmed": 0,
+        "wall_s": 1.3617232909999757,
+        "width_stop_s": 0.12799479166666666,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "phase_white": {
+        "abstentions": 0,
+        "acquire_s": 0.16809895833333333,
+        "bias_hz": -0.0013321261518711737,
+        "confirmed_s": 0.16653645833333333,
+        "coverage": 0.9503472222222222,
+        "coverage_after_step": 0.9796875,
+        "coverage_at_width_stop": 0.971875,
+        "coverage_first_epoch": 0.9449652777777777,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 63.50971749131945,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 15731.11542885934,
+        "k": 2.6255366612897455,
+        "mean_width_hz": 0.30541928990295486,
+        "missed_coverage": 1144,
+        "peak_mib_upper": 225.52734375,
+        "reacquire_s": 0.16497395833333334,
+        "rmse_hz": 0.09327188222810738,
+        "samples_s": 4027165.549787991,
+        "stationary": {
+          "confirmed_s": 0.1677734375,
+          "coverage": 0.9442708333333333,
+          "k": 2.6154498493704503,
+          "mean_width_hz": 0.30551648303003875,
+          "unconfirmed": 1
+        },
+        "tight": {
+          "acquire_s": 0.450390625,
+          "confirmed_s": 0.44635416666666666,
+          "coverage_at_width_stop": 0.9385416666666667,
+          "reacquire_s": 0.44231770833333334,
+          "unconfirmed": 23,
+          "width_stop_s": 0.43209635416666664,
+          "width_stops": 960
+        },
+        "trials": 480,
+        "unconfirmed": 3,
+        "wall_s": 1.4646132439999917,
+        "width_stop_s": 0.15927734375,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "single": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": 0.0022718552675854197,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9471354166666667,
+        "coverage_after_step": 0.95,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 0.9485243055555556,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 36.508625173611115,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 27386.231174083186,
+        "k": 2.186634904686371,
+        "mean_width_hz": 1.222394283533021,
+        "missed_coverage": 1218,
+        "peak_mib_upper": 225.52734375,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 0.33220635354582856,
+        "samples_s": 7010875.180565296,
+        "stationary": {
+          "confirmed_s": 0.78125,
+          "coverage": 0.9493055555555555,
+          "k": 2.1944127554034916,
+          "mean_width_hz": 1.23022944356975,
+          "unconfirmed": 480
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 0.8412986750000044,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      }
+    },
+    "independent-licensed": {
+      "adaptive": {
+        "abstentions": 0,
+        "acquire_s": 0.25364583333333335,
+        "bias_hz": -0.002147549575509148,
+        "confirmed_s": 0.2530598958333333,
+        "coverage": 0.9389756944444444,
+        "coverage_after_step": 0.9333333333333333,
+        "coverage_at_width_stop": 0.946875,
+        "coverage_first_epoch": 0.9442708333333333,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 53.08253550347222,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 18835.86844447402,
+        "k": 2.1639929891355507,
+        "mean_width_hz": 0.39609760748824013,
+        "missed_coverage": 1406,
+        "peak_mib_upper": 225.0703125,
+        "reacquire_s": 0.25247395833333336,
+        "rmse_hz": 0.12662829970157632,
+        "samples_s": 4821982.321785349,
+        "stationary": {
+          "confirmed_s": 0.24420572916666666,
+          "coverage": 0.9386284722222222,
+          "k": 2.107909596113628,
+          "mean_width_hz": 0.38781384481322634,
+          "unconfirmed": 6
+        },
+        "tight": {
+          "acquire_s": 0.7760416666666666,
+          "confirmed_s": 0.7767903645833333,
+          "coverage_at_width_stop": 0.8522727272727273,
+          "reacquire_s": 0.7775390625,
+          "unconfirmed": 885,
+          "width_stop_s": 0.77607421875,
+          "width_stops": 88
+        },
+        "trials": 480,
+        "unconfirmed": 9,
+        "wall_s": 1.2231981799999971,
+        "width_stop_s": 0.24020182291666667,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "bocpd": {
+        "abstentions": 0,
+        "acquire_s": 0.2532552083333333,
+        "bias_hz": -0.0022454701286913972,
+        "confirmed_s": 0.250390625,
+        "coverage": 0.9401041666666666,
+        "coverage_after_step": 0.9140625,
+        "coverage_at_width_stop": 0.9322916666666666,
+        "coverage_first_epoch": 0.9447048611111111,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 50.17469392361112,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 19927.66065441319,
+        "k": 2.0763831654529255,
+        "mean_width_hz": 0.43260076383887824,
+        "missed_coverage": 1380,
+        "peak_mib_upper": 225.0703125,
+        "reacquire_s": 0.24752604166666667,
+        "rmse_hz": 0.13056308742539915,
+        "samples_s": 5101481.127529777,
+        "stationary": {
+          "confirmed_s": 0.2466796875,
+          "coverage": 0.9381076388888889,
+          "k": 2.0188142279882,
+          "mean_width_hz": 0.42854969622308026,
+          "unconfirmed": 7
+        },
+        "tight": {
+          "acquire_s": 0.7766927083333334,
+          "confirmed_s": 0.7759114583333333,
+          "coverage_at_width_stop": 0.8933333333333333,
+          "reacquire_s": 0.7751302083333333,
+          "unconfirmed": 893,
+          "width_stop_s": 0.7752278645833334,
+          "width_stops": 75
+        },
+        "trials": 480,
+        "unconfirmed": 8,
+        "wall_s": 1.1561818719999906,
+        "width_stop_s": 0.23229166666666667,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "discount": {
+        "abstentions": 0,
+        "acquire_s": 0.26028645833333336,
+        "bias_hz": -0.0018538708800903555,
+        "confirmed_s": 0.2606119791666667,
+        "coverage": 0.9424913194444444,
+        "coverage_after_step": 0.9234375,
+        "coverage_at_width_stop": 0.95,
+        "coverage_first_epoch": 0.9448784722222222,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 38.91045269097223,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 25696.503962976796,
+        "k": 2.1729618314184043,
+        "mean_width_hz": 0.42826446745712604,
+        "missed_coverage": 1325,
+        "peak_mib_upper": 225.0703125,
+        "reacquire_s": 0.2609375,
+        "rmse_hz": 0.13697654972650872,
+        "samples_s": 6578305.01452206,
+        "stationary": {
+          "confirmed_s": 0.25709635416666665,
+          "coverage": 0.9416666666666667,
+          "k": 2.1523955134921553,
+          "mean_width_hz": 0.426528392058721,
+          "unconfirmed": 2
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 2,
+        "wall_s": 0.8966200239999864,
+        "width_stop_s": 0.25026041666666665,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "fixed12": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": 0.010392421754854879,
+        "confirmed_s": 0.78125,
+        "coverage": 0.947265625,
+        "coverage_after_step": 0.43854166666666666,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 1.0,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 52.37481263020834,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 19089.92089826126,
+        "k": 46.49846290342495,
+        "mean_width_hz": 7.751516192107817,
+        "missed_coverage": 1215,
+        "peak_mib_upper": 225.0703125,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 1.2396778373310688,
+        "samples_s": 4887019.749954883,
+        "stationary": {
+          "confirmed_s": 0.23854166666666668,
+          "coverage": 0.9407118055555556,
+          "k": 2.143914656933726,
+          "mean_width_hz": 0.41056135714521025,
+          "unconfirmed": 0
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 1.2069196160000075,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      },
+      "fixed24": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": 0.019485968461189565,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9484809027777777,
+        "coverage_after_step": 0.5510416666666667,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 1.0,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 60.89338081597222,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 16419.55885051003,
+        "k": 81.87632792334539,
+        "mean_width_hz": 11.390726133395411,
+        "missed_coverage": 1187,
+        "peak_mib_upper": 225.0703125,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 1.805387878592581,
+        "samples_s": 4203407.065730568,
+        "stationary": {
+          "confirmed_s": 0.2361328125,
+          "coverage": 0.9402777777777778,
+          "k": 2.114824667299878,
+          "mean_width_hz": 0.37752874097232336,
+          "unconfirmed": 5
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 1.4032045689999961,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      },
+      "fixed4": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": 0.0026884536788592704,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9493923611111111,
+        "coverage_after_step": 0.3927083333333333,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 1.0,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 45.65257217881945,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 21901.312543093954,
+        "k": 7.203475793497274,
+        "mean_width_hz": 1.8851897927916461,
+        "missed_coverage": 1166,
+        "peak_mib_upper": 225.0703125,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 0.6460377087115636,
+        "samples_s": 5606736.011032052,
+        "stationary": {
+          "confirmed_s": 0.5989583333333334,
+          "coverage": 0.9447916666666667,
+          "k": 2.1970897007438377,
+          "mean_width_hz": 0.5972270984931762,
+          "unconfirmed": 249
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 1.0519917450000094,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      },
+      "gnu": {
+        "abstentions": 0,
+        "acquire_s": 0.7741536458333333,
+        "bias_hz": -0.004547952411334604,
+        "confirmed_s": 0.7757486979166667,
+        "coverage": 0.9471354166666667,
+        "coverage_after_step": 0.9364583333333333,
+        "coverage_at_width_stop": 0.9666666666666667,
+        "coverage_first_epoch": 0.9513020833333333,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 39.41638146701389,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 23213.218381932686,
+        "k": 3.828110404722933,
+        "mean_width_hz": 1.1949962630133992,
+        "missed_coverage": 1218,
+        "peak_mib_upper": 225.0703125,
+        "reacquire_s": 0.77734375,
+        "rmse_hz": 0.37287330754129905,
+        "samples_s": 5942583.9057747675,
+        "stationary": {
+          "confirmed_s": 0.7706380208333333,
+          "coverage": 0.9487847222222222,
+          "k": 3.72703622525834,
+          "mean_width_hz": 1.143416908387791,
+          "unconfirmed": 456
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 931,
+        "wall_s": 0.9925379419999985,
+        "width_stop_s": 0.7755859375,
+        "width_stops": 30,
+        "within_budget": true
+      },
+      "kalman": {
+        "abstentions": 0,
+        "acquire_s": 0.21490885416666666,
+        "bias_hz": -0.0025263353485433103,
+        "confirmed_s": 0.21256510416666666,
+        "coverage": 0.9412760416666667,
+        "coverage_after_step": 0.8916666666666667,
+        "coverage_at_width_stop": 0.928125,
+        "coverage_first_epoch": 0.9462673611111111,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 38.142378862847224,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 26213.072176712187,
+        "k": 1.997483645387598,
+        "mean_width_hz": 0.39522257197890837,
+        "missed_coverage": 1353,
+        "peak_mib_upper": 225.0703125,
+        "reacquire_s": 0.21022135416666668,
+        "rmse_hz": 0.12377848935339307,
+        "samples_s": 6710546.47723832,
+        "stationary": {
+          "confirmed_s": 0.21158854166666666,
+          "coverage": 0.9448784722222222,
+          "k": 1.9839236024359523,
+          "mean_width_hz": 0.39398407919885015,
+          "unconfirmed": 1
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 1,
+        "wall_s": 0.8789507710000066,
+        "width_stop_s": 0.2,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "monas": {
+        "abstentions": 0,
+        "acquire_s": 0.3142578125,
+        "bias_hz": -0.003835259206138291,
+        "confirmed_s": 0.31533203125,
+        "coverage": 0.9461805555555556,
+        "coverage_after_step": 0.9354166666666667,
+        "coverage_at_width_stop": 0.9488517745302714,
+        "coverage_first_epoch": 0.9512152777777778,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 23.298812803819445,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 42915.76414650131,
+        "k": 2.154314899251121,
+        "mean_width_hz": 0.4573699408060798,
+        "missed_coverage": 1240,
+        "peak_mib_upper": 304.65234375,
+        "reacquire_s": 0.31640625,
+        "rmse_hz": 0.14655656016307622,
+        "samples_s": 10986435.621504335,
+        "stationary": {
+          "confirmed_s": 0.3111979166666667,
+          "coverage": 0.9496527777777778,
+          "k": 2.140784966788,
+          "mean_width_hz": 0.456372978488809,
+          "unconfirmed": 5
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 11,
+        "wall_s": 0.536865659,
+        "width_stop_s": 0.3043294270833333,
+        "width_stops": 958,
+        "within_budget": true
+      },
+      "single": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": -0.003078365740349575,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9483506944444444,
+        "coverage_after_step": 0.9401041666666666,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 0.9489583333333333,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 37.43717777777778,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 26707.854227340078,
+        "k": 2.194232418554513,
+        "mean_width_hz": 1.2206065034117584,
+        "missed_coverage": 1190,
+        "peak_mib_upper": 225.0703125,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 0.33270133203498176,
+        "samples_s": 6837210.68219906,
+        "stationary": {
+          "confirmed_s": 0.78125,
+          "coverage": 0.9503472222222222,
+          "k": 2.2102856026816045,
+          "mean_width_hz": 1.2309778013267985,
+          "unconfirmed": 480
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 0.8626675809999966,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      }
+    },
+    "independent-synthetic": {
+      "adaptive": {
+        "abstentions": 0,
+        "acquire_s": 0.2565104166666667,
+        "bias_hz": -0.00039729714377307614,
+        "confirmed_s": 0.251953125,
+        "coverage": 0.9428819444444444,
+        "coverage_after_step": 0.9515625,
+        "coverage_at_width_stop": 0.94375,
+        "coverage_first_epoch": 0.9334201388888889,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 53.83221406249999,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 18573.22833199467,
+        "k": 2.1639929891355507,
+        "mean_width_hz": 0.39641618171157866,
+        "missed_coverage": 1316,
+        "peak_mib_upper": 105.234375,
+        "reacquire_s": 0.24739583333333334,
+        "rmse_hz": 0.12442483087940914,
+        "samples_s": 4754746.452990635,
+        "stationary": {
+          "confirmed_s": 0.24915364583333333,
+          "coverage": 0.9260416666666667,
+          "k": 2.107909596113628,
+          "mean_width_hz": 0.38836523606302176,
+          "unconfirmed": 5
+        },
+        "tight": {
+          "acquire_s": 0.7770833333333333,
+          "confirmed_s": 0.7764322916666667,
+          "coverage_at_width_stop": 0.9402985074626866,
+          "reacquire_s": 0.77578125,
+          "unconfirmed": 897,
+          "width_stop_s": 0.77607421875,
+          "width_stops": 67
+        },
+        "trials": 480,
+        "unconfirmed": 7,
+        "wall_s": 1.2404951679999954,
+        "width_stop_s": 0.23899739583333332,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "bocpd": {
+        "abstentions": 0,
+        "acquire_s": 0.2595703125,
+        "bias_hz": -0.00016444952328059293,
+        "confirmed_s": 0.25052083333333336,
+        "coverage": 0.9460069444444444,
+        "coverage_after_step": 0.9395833333333333,
+        "coverage_at_width_stop": 0.9333333333333333,
+        "coverage_first_epoch": 0.9394097222222222,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 50.76047990451389,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 19697.851223222267,
+        "k": 2.0763831654529255,
+        "mean_width_hz": 0.4337105638103201,
+        "missed_coverage": 1244,
+        "peak_mib_upper": 105.234375,
+        "reacquire_s": 0.24147135416666668,
+        "rmse_hz": 0.12851308408786458,
+        "samples_s": 5042649.9131449,
+        "stationary": {
+          "confirmed_s": 0.24889322916666667,
+          "coverage": 0.9328125,
+          "k": 2.0188142279882,
+          "mean_width_hz": 0.43061145123424593,
+          "unconfirmed": 5
+        },
+        "tight": {
+          "acquire_s": 0.7763020833333333,
+          "confirmed_s": 0.7750651041666666,
+          "coverage_at_width_stop": 0.9459459459459459,
+          "reacquire_s": 0.773828125,
+          "unconfirmed": 890,
+          "width_stop_s": 0.7746744791666667,
+          "width_stops": 74
+        },
+        "trials": 480,
+        "unconfirmed": 7,
+        "wall_s": 1.1696707290000035,
+        "width_stop_s": 0.23232421875,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "discount": {
+        "abstentions": 0,
+        "acquire_s": 0.26783854166666665,
+        "bias_hz": -0.0004523830216866122,
+        "confirmed_s": 0.26168619791666664,
+        "coverage": 0.9448784722222222,
+        "coverage_after_step": 0.9447916666666667,
+        "coverage_at_width_stop": 0.9363920750782064,
+        "coverage_first_epoch": 0.9395833333333333,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 38.198840581597224,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 26176.306760429998,
+        "k": 2.1729618314184043,
+        "mean_width_hz": 0.42880177898026406,
+        "missed_coverage": 1270,
+        "peak_mib_upper": 105.234375,
+        "reacquire_s": 0.2555338541666667,
+        "rmse_hz": 0.13450878849578557,
+        "samples_s": 6701134.530670079,
+        "stationary": {
+          "confirmed_s": 0.26484375,
+          "coverage": 0.9360243055555556,
+          "k": 2.1523955134921553,
+          "mean_width_hz": 0.42746887565437747,
+          "unconfirmed": 4
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 4,
+        "wall_s": 0.8801852839999924,
+        "width_stop_s": 0.24873046875,
+        "width_stops": 959,
+        "within_budget": true
+      },
+      "fixed12": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": 0.013740527001781085,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9457465277777778,
+        "coverage_after_step": 0.4375,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 1.0,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 49.372821440972224,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 20251.614941696702,
+        "k": 46.49846290342495,
+        "mean_width_hz": 7.787187278918864,
+        "missed_coverage": 1250,
+        "peak_mib_upper": 105.234375,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 1.2625213780441518,
+        "samples_s": 5184413.425074356,
+        "stationary": {
+          "confirmed_s": 0.242578125,
+          "coverage": 0.9324652777777778,
+          "k": 2.143914656933726,
+          "mean_width_hz": 0.41345386817531754,
+          "unconfirmed": 0
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 1.137687047,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      },
+      "fixed24": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": 0.025988919180969048,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9423177083333333,
+        "coverage_after_step": 0.5114583333333333,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 1.0,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 57.05398064236111,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 17525.05027186933,
+        "k": 81.87632792334539,
+        "mean_width_hz": 11.443789117602293,
+        "missed_coverage": 1329,
+        "peak_mib_upper": 105.234375,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 1.8251306171432224,
+        "samples_s": 4486412.869598549,
+        "stationary": {
+          "confirmed_s": 0.24342447916666668,
+          "coverage": 0.9269097222222222,
+          "k": 2.114824667299878,
+          "mean_width_hz": 0.3796587772648102,
+          "unconfirmed": 6
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 1.314689524000002,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      },
+      "fixed4": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": 0.0036279967439135307,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9477864583333333,
+        "coverage_after_step": 0.3734375,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 1.0,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 42.750704991319445,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 23388.273256829612,
+        "k": 7.203475793497274,
+        "mean_width_hz": 1.8958769712024257,
+        "missed_coverage": 1203,
+        "peak_mib_upper": 105.234375,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 0.6734554888363652,
+        "samples_s": 5987397.953748381,
+        "stationary": {
+          "confirmed_s": 0.5818359375,
+          "coverage": 0.9448784722222222,
+          "k": 2.1970897007438377,
+          "mean_width_hz": 0.6026162705965248,
+          "unconfirmed": 244
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 0.9851090650000032,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      },
+      "gnu": {
+        "abstentions": 0,
+        "acquire_s": 0.776953125,
+        "bias_hz": -0.00048541043879417073,
+        "confirmed_s": 0.7777994791666667,
+        "coverage": 0.9517361111111111,
+        "coverage_after_step": 0.9369791666666667,
+        "coverage_at_width_stop": 0.9629629629629629,
+        "coverage_first_epoch": 0.9514756944444445,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 38.7523578125,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 23465.78151348791,
+        "k": 3.828110404722933,
+        "mean_width_hz": 1.1879431647255554,
+        "missed_coverage": 1112,
+        "peak_mib_upper": 105.234375,
+        "reacquire_s": 0.7786458333333334,
+        "rmse_hz": 0.3578220202502888,
+        "samples_s": 6007240.067452905,
+        "stationary": {
+          "confirmed_s": 0.775,
+          "coverage": 0.9475694444444445,
+          "k": 3.72703622525834,
+          "mean_width_hz": 1.161480473223407,
+          "unconfirmed": 458
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 934,
+        "wall_s": 0.981855216999989,
+        "width_stop_s": 0.7775065104166666,
+        "width_stops": 27,
+        "within_budget": true
+      },
+      "kalman": {
+        "abstentions": 0,
+        "acquire_s": 0.21705729166666668,
+        "bias_hz": 1.6863585707816955e-05,
+        "confirmed_s": 0.21354166666666666,
+        "coverage": 0.945703125,
+        "coverage_after_step": 0.9270833333333334,
+        "coverage_at_width_stop": 0.9270833333333334,
+        "coverage_first_epoch": 0.9383680555555556,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 37.65080876736111,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 26555.20436208122,
+        "k": 1.997483645387598,
+        "mean_width_hz": 0.39722321733417104,
+        "missed_coverage": 1251,
+        "peak_mib_upper": 105.234375,
+        "reacquire_s": 0.21002604166666666,
+        "rmse_hz": 0.12308261012649431,
+        "samples_s": 6798132.316692792,
+        "stationary": {
+          "confirmed_s": 0.21516927083333334,
+          "coverage": 0.9359375,
+          "k": 1.9839236024359523,
+          "mean_width_hz": 0.3963512821036831,
+          "unconfirmed": 0
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 0,
+        "wall_s": 0.8676265370000067,
+        "width_stop_s": 0.20074869791666666,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "monas": {
+        "abstentions": 0,
+        "acquire_s": 0.31536458333333334,
+        "bias_hz": -0.0013332912447392984,
+        "confirmed_s": 0.30911458333333336,
+        "coverage": 0.950390625,
+        "coverage_after_step": 0.9515625,
+        "coverage_at_width_stop": 0.9541666666666667,
+        "coverage_first_epoch": 0.9443576388888889,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 23.086080859375,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 43311.31736734919,
+        "k": 2.154314899251121,
+        "mean_width_hz": 0.4549607048676859,
+        "missed_coverage": 1143,
+        "peak_mib_upper": 184.69921875,
+        "reacquire_s": 0.3028645833333333,
+        "rmse_hz": 0.14217926685987503,
+        "samples_s": 11087697.246041393,
+        "stationary": {
+          "confirmed_s": 0.31243489583333334,
+          "coverage": 0.9430555555555555,
+          "k": 2.140784966788,
+          "mean_width_hz": 0.4550436627919759,
+          "unconfirmed": 7
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 9,
+        "wall_s": 0.5319625770000016,
+        "width_stop_s": 0.2982096354166667,
+        "width_stops": 960,
+        "within_budget": true
+      },
+      "single": {
+        "abstentions": 0,
+        "acquire_s": 0.78125,
+        "bias_hz": -1.818050966184102e-05,
+        "confirmed_s": 0.78125,
+        "coverage": 0.9475260416666667,
+        "coverage_after_step": 0.9515625,
+        "coverage_at_width_stop": null,
+        "coverage_first_epoch": 0.9461805555555556,
+        "coverage_matched": true,
+        "cpu_us_per_frame": 37.011102039930556,
+        "epochs": 960,
+        "frames": 23040,
+        "frames_s": 27016.176188769445,
+        "k": 2.194232418554513,
+        "mean_width_hz": 1.2267054256049887,
+        "missed_coverage": 1209,
+        "peak_mib_upper": 105.234375,
+        "reacquire_s": 0.78125,
+        "rmse_hz": 0.332980737024177,
+        "samples_s": 6916141.104324978,
+        "stationary": {
+          "confirmed_s": 0.78125,
+          "coverage": 0.9473958333333333,
+          "k": 2.2102856026816045,
+          "mean_width_hz": 1.2393136824268103,
+          "unconfirmed": 480
+        },
+        "tight": {
+          "acquire_s": 0.78125,
+          "confirmed_s": 0.78125,
+          "coverage_at_width_stop": null,
+          "reacquire_s": 0.78125,
+          "unconfirmed": 960,
+          "width_stop_s": 0.78125,
+          "width_stops": 0
+        },
+        "trials": 480,
+        "unconfirmed": 960,
+        "wall_s": 0.8528223920000073,
+        "width_stop_s": 0.78125,
+        "width_stops": 0,
+        "within_budget": true
+      }
+    }
+  },
+  "secondary_half_width_hz": 0.1,
+  "seeds": {
+    "calibration": 317618,
+    "dev": 21411,
+    "licensed": 675147,
+    "practice": 72357,
+    "synthetic": 195035
+  },
+  "sha256": {
+    "continuous-calibration": "347531134c0674b28a31770aa5df0878aa2e4451ee7f2a75b08e04d17f1130dc",
+    "continuous-licensed": "e5c7a4cc57030954291be4f2fbe23226e5247fc2ad2eb7db4a7623578af9741f",
+    "continuous-synthetic": "fc9459a8e710c08196f5b0b76ec0af5f0ea6866132a993c45e6583c132a3ce6d",
+    "independent-calibration": "3eb1830c2fc44c94f0f7e07f1acbb5788f3c726cd8979904dafb8ff02ae1829f",
+    "independent-licensed": "2693d8d70b8b73babca76e1811a8948a4c11d33b931e1d7404d7c98487bca868",
+    "independent-synthetic": "86cd29957c9a8df4036ffe5e882af595d4601cde06f93ac66143bb489ac3089b"
+  },
+  "target_coverage": 0.95,
+  "target_half_width_hz": 0.22,
+  "trials": {
+    "calibration": 640,
+    "licensed": 480,
+    "synthetic": 480
+  }
+}

@@ -1,0 +1,40 @@
+name: Recheck recorded benchmark
+on: workflow_dispatch
+permissions:
+  actions: read
+  contents: read
+jobs:
+  recheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Fetch original trial arrays, verify the recorded report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 49765760547 -n quartzlab-evidence -D work/original
+          cmp bench/results.json work/original/results.json
+      - name: Restore pinned signal processing tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y gnuradio=3.10.9.2-1.1ubuntu2 python3-numpy
+          bash bench/build-monas.sh "$RUNNER_TEMP/monas"
+      - name: Inspect stops, interval tails and repeat timings
+        run: |
+          export MONAS_BIN="$RUNNER_TEMP/monas/target/release/examples/quartzlab"
+          cpu=$(/usr/bin/python3 -c 'import os; print(min(os.sched_getaffinity(0)))')
+          taskset -c "$cpu" /usr/bin/python3 -m bench.recheck work/original --out work/recheck.json --repeats 3
+          sha256sum work/recheck.json
+          cat work/recheck.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: repeated-timing
+          path: work/recheck.json
