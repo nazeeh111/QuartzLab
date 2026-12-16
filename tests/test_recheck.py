@@ -1,5 +1,7 @@
 from itertools import product
+
 import numpy as np
+
 from bench.recheck import interval
 
 

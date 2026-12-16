@@ -37,7 +37,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16982769724/zip" > work/release/QuartzLab-0.1.0-trials.zip
+          if gh release view v0.1.0 --json isDraft --jq .isDraft | grep -qx false; then
+            gh release download v0.1.0 -p QuartzLab-0.1.0-trials.zip --dir work/release
+          else
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16982769724/zip" > work/release/QuartzLab-0.1.0-trials.zip
+          fi
       - name: Download the published release
         if: inputs.mode == 'published'
         env:

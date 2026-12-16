@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from http.server import BaseHTTPRequestHandler, HTTPServer
-from importlib.resources import files
 import json
 import re
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from importlib.resources import files
 from urllib.parse import urlsplit
 
 from .analysis import analyze
@@ -98,6 +98,7 @@ def server(recording, port=0, *, synthetic=False, first=0, count=None):
 def serve(path=None, port=0, *, first=0, count=None):
     import tempfile
     from pathlib import Path
+
     from .recording import load
     from .synthetic import demo
 
@@ -115,9 +116,10 @@ def standalone(output, path=None, *, first=0, count=None):
     """Write a new self-contained replay. Data is inert JSON, never executable source."""
     import base64
     import html
-    from importlib import metadata
     import tempfile
+    from importlib import metadata
     from pathlib import Path
+
     from .recording import load
     from .synthetic import demo
 

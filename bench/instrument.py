@@ -2,10 +2,10 @@
 
 import argparse
 import json
-from pathlib import Path
 import subprocess
 import tempfile
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -14,11 +14,11 @@ from quartzlab.dsp import spectrum
 from quartzlab.recording import load
 from quartzlab.synthetic import demo
 
-from .signals import licensed, GNU_RADIO, MONAS
+from .signals import GNU_RADIO, MONAS, licensed
 
 
 def compare(data, binary):
-    from gnuradio import gr, blocks, fft
+    from gnuradio import blocks, fft, gr
 
     assert gr.version().split("-")[0] == GNU_RADIO
     _, n = data.shape

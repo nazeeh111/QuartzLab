@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import argparse
-from hashlib import sha256
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from hashlib import sha256
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from quartzlab import __version__
 from quartzlab.analysis import analyze

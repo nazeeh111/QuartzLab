@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 import math
 from collections.abc import Iterator
@@ -46,7 +47,7 @@ def read_json(path):
         raise ValueError("metadata larger than 4 MB")
     obj = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
     if not isinstance(obj, dict):
-        raise ValueError("expected a JSON object")
+        raise TypeError("expected a JSON object")
     return obj
 
 
@@ -87,7 +88,7 @@ class Recording:
     def spans(self, size, events=()) -> Iterator[tuple[Segment, int, int]]:
         for seg in self.segments:
             cuts = [seg.start] + [i for i in events if seg.start < i < seg.stop] + [seg.stop]
-            for a, b in zip(cuts, cuts[1:]):
+            for a, b in itertools.pairwise(cuts):
                 for i in range(a, b, size):
                     yield seg, i, min(i + size, b)
 
@@ -97,7 +98,7 @@ def _segments(captures, count, rate):
         raise ValueError("invalid captures")
     captures = captures or [{"core:sample_start": 0}]
     starts = [index(c["core:sample_start"]) for c in captures] + [count]
-    if starts[0] or any(b <= a for a, b in zip(starts, starts[1:])):
+    if starts[0] or any(b <= a for a, b in itertools.pairwise(starts)):
         raise ValueError("captures must start at 0, increase and lie in the file")
     segments = []
     known_time = known_clock = None
@@ -138,7 +139,7 @@ def load(path, *, plan=None) -> Recording:
     data = path.with_suffix(".sigmf-data")
     g = metadata["global"]
     if not isinstance(g, dict):
-        raise ValueError("bad SigMF global object")
+        raise TypeError("bad SigMF global object")
     encoding = g["core:datatype"]
     if encoding not in FORMATS:
         raise ValueError(f"unsupported complex encoding {encoding}")

@@ -8,20 +8,29 @@ import hashlib
 import json
 import os
 import platform
-from pathlib import Path
 import resource
 import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
 
 import numpy as np
 
 from . import audit
-from .estimators import LOCAL, EXTERNAL, PHASE, measure
-from .signals import create, MONAS, REFERENCE, GNU_RADIO, SEEDS, RATE, SIZE
-from .score import stationary
-from .score import BUDGET_MIB, BUDGET_US, COVERAGE, TARGET, TOLERANCE, multiplier, paired, score
+from .estimators import EXTERNAL, LOCAL, PHASE, measure
+from .score import (
+    BUDGET_MIB,
+    BUDGET_US,
+    COVERAGE,
+    TARGET,
+    TOLERANCE,
+    multiplier,
+    paired,
+    score,
+    stationary,
+)
+from .signals import GNU_RADIO, MONAS, RATE, REFERENCE, SEEDS, SIZE, create
 
 
 def worker(folder, method):

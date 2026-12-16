@@ -1,14 +1,15 @@
 """Validate downloaded v0.1.0 assets, installed wheel and controlled replay."""
 
 from __future__ import annotations
+
 import argparse
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
 import subprocess
 import tarfile
 import tempfile
+from hashlib import sha256
+from pathlib import Path
 from zipfile import ZipFile
 
 
@@ -28,10 +29,11 @@ def safe(name):
 
 def check(root, revision, *, without_trials=False):
     import numpy as np
-    from quartzlab import __version__
-    from quartzlab.recording import load
-    from quartzlab.analysis import analyze
     import sigmf
+
+    from quartzlab import __version__
+    from quartzlab.analysis import analyze
+    from quartzlab.recording import load
 
     prefix = f"QuartzLab-{__version__}"
     expected = {
@@ -42,7 +44,7 @@ def check(root, revision, *, without_trials=False):
     assert expected[trial] == "b9653d0456a45e0557e605c48571d6fec96b585645925ccf6f79bd2953bff1c6"
     if without_trials:
         del expected[trial]
-    assert set(f.name for f in root.iterdir()) == set(expected) | {"SHA256SUMS"}
+    assert {f.name for f in root.iterdir()} == set(expected) | {"SHA256SUMS"}
     for name, digest in expected.items():
         assert safe(name) and Path(name).name == name
         assert sha256((root / name).read_bytes()).hexdigest() == digest

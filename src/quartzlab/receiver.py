@@ -8,8 +8,8 @@ from threading import Condition, Thread
 
 import numpy as np
 
-from .dsp import Spectrum, db
 from .analysis import Analyzer, Plan
+from .dsp import Spectrum, db
 from .recording import number
 
 
@@ -147,13 +147,13 @@ def monitor(
                 if len(chunk) != size:
                     raise OSError("short device read")
                 queue.push(chunk)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - relay vendor-specific errors to the calling thread
             errors.append(e)
         finally:
             try:
                 if device is not None:
                     device.close()
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001 - relay vendor-specific errors to the calling thread
                 errors.append(e)
             finally:
                 queue.close()

@@ -19,8 +19,10 @@ def render(report, selected, *, charts=True):
     f = rows[selected]
     text = [
         "QuartzLab   /   RX only   /   offline replay",
-        f"{report['samples']:,} samples at {report['rate_hz']:g} S/s    "
-        f"{report['missing_samples']:,} missing    {len(rows)} frames",
+        (
+            f"{report['samples']:,} samples at {report['rate_hz']:g} S/s    "
+            f"{report['missing_samples']:,} missing    {len(rows)} frames"
+        ),
         "Valid   " + "   ".join(f"{k} {v}" for k, v in report["valid_counts"].items()),
     ]
     if report["first_frame"]:

@@ -1,9 +1,10 @@
 import numpy as np
 import pytest
+
 from bench import audit
 from bench.estimators import LOCAL, PHASE, measure
-from bench.signals import create
 from bench.score import score
+from bench.signals import create
 from quartzlab.dsp import single_tone
 
 

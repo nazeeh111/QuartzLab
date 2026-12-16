@@ -16,12 +16,14 @@ def render(report, recheck):
     lines = [
         "# All held-out measurements",
         "",
-        "Read the [interpretation](performance.md) and [protocol](../bench/PROTOCOL.md) first. "
-        "Each row has 23,040 digital frames, 480 paired trials and 960 epochs. "
-        "Times are penalized means in ms. Coverage is marginal over individual frames. "
-        "Widths are full widths in Hz. Bias and RMSE are in Hz. "
-        "One CPU, mean CPU µs/frame, wall frames/s, summed peak RSS upper bound in MiB. "
-        "The last two columns are descriptive time to ±0.22 Hz and coverage when calibrated and tested only on stationary first epochs. The label outside flags coverage outside the 93–97% band.",
+        (
+            "Read the [interpretation](performance.md) and [protocol](../bench/PROTOCOL.md) first. "
+            "Each row has 23,040 digital frames, 480 paired trials and 960 epochs. "
+            "Times are penalized means in ms. Coverage is marginal over individual frames. "
+            "Widths are full widths in Hz. Bias and RMSE are in Hz. "
+            "One CPU, mean CPU µs/frame, wall frames/s, summed peak RSS upper bound in MiB. "
+            "The last two columns are descriptive time to ±0.22 Hz and coverage when calibrated and tested only on stationary first epochs. The label outside flags coverage outside the 93–97% band."
+        ),
         "",
     ]
     for case in ORDER:
@@ -50,9 +52,11 @@ def render(report, recheck):
                 "",
                 "### Time saved against each control",
                 "",
-                f"Positive ms favor **{cand}**. Parentheses give simultaneous 95% paired bootstrap "
-                "limits. CPU ratio divides candidate cost by control cost. Eligible requires both "
-                "coverage tests and both compute caps. Close CPU requires a ratio from 0.8 to 1.25 on the original run. The final column gives the range over three shuffled repeat runs.",
+                (
+                    f"Positive ms favor **{cand}**. Parentheses give simultaneous 95% paired bootstrap "
+                    "limits. CPU ratio divides candidate cost by control cost. Eligible requires both "
+                    "coverage tests and both compute caps. Close CPU requires a ratio from 0.8 to 1.25 on the original run. The final column gives the range over three shuffled repeat runs."
+                ),
                 "",
                 "Control | ±0.22 Hz | ±0.10 Hz | CPU ratio | Eligible | Close CPU | Repeat ratios",
                 ":--|--:|--:|--:|--:|--:|--:",
@@ -75,8 +79,10 @@ def render(report, recheck):
                 "",
                 "### Stop diagnostics",
                 "",
-                "Missed epochs count failures to confirm. Stop coverage uses only epochs in which "
-                "the width-only rule fired. Coverage at stop refers to the triggering frame. Pair coverage requires both qualifying frames to cover truth. The post-step column covers the first four frames after the change.",
+                (
+                    "Missed epochs count failures to confirm. Stop coverage uses only epochs in which "
+                    "the width-only rule fired. Coverage at stop refers to the triggering frame. Pair coverage requires both qualifying frames to cover truth. The post-step column covers the first four frames after the change."
+                ),
                 "",
                 "Method | Post-step cover | Missed ±0.22 | Stops ±0.22 | Cover at stop | Pair cover | Missed ±0.10 | Stops ±0.10 | Cover at stop | Pair cover",
                 ":--|--:|--:|--:|--:|--:|--:|--:|--:|--:",

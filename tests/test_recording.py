@@ -129,7 +129,13 @@ def test_device_guard_and_aggregate_only():
             self.closed = True
 
     device = Fake()
-    opts = dict(center_hz=1e8, rate_hz=2048000, blocks=4, size=512, factory=lambda: device)
+    opts = {
+        "center_hz": 1e8,
+        "rate_hz": 2048000,
+        "blocks": 4,
+        "size": 512,
+        "factory": lambda: device,
+    }
     with pytest.raises(PermissionError):
         monitor(**opts)
     assert not hasattr(device, "sample_rate")

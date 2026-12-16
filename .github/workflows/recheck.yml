@@ -20,7 +20,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 49765760547 -n quartzlab-evidence -D work/original
+          if gh release view v0.1.0 --json isDraft --jq .isDraft | grep -qx false; then
+            gh release download v0.1.0 -p QuartzLab-0.1.0-trials.zip --dir work
+            echo "b9653d0456a45e0557e605c48571d6fec96b585645925ccf6f79bd2953bff1c6  work/QuartzLab-0.1.0-trials.zip" | sha256sum -c -
+            unzip -q work/QuartzLab-0.1.0-trials.zip -d work/original
+          else
+            gh run download 49765760547 -n quartzlab-evidence -D work/original
+          fi
           cmp bench/results.json work/original/results.json
       - name: Restore pinned signal processing tools
         run: |

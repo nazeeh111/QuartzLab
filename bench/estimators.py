@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import os
 import subprocess
+
 import numpy as np
 
 from quartzlab import CoherentPilot, Window
 from quartzlab.dsp import single_tone
-from .signals import GNU_RADIO, RATE, SIZE, RHO
+
+from .signals import GNU_RADIO, RATE, RHO, SIZE
 
 LOCAL = ("single", "fixed4", "fixed12", "fixed24", "kalman", "discount", "bocpd", "adaptive")
 EXTERNAL = ("monas", "gnu")

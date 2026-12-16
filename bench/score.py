@@ -3,7 +3,8 @@
 import math
 
 import numpy as np
-from .signals import RATE, SIZE, CHANGE
+
+from .signals import CHANGE, RATE, SIZE
 
 TARGET = 0.22
 COVERAGE = 0.95

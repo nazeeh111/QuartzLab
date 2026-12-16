@@ -265,13 +265,13 @@ class Analyzer:
                 ref["rate_sigma_hz_s"] = clock.slope_sigma / self.period
         else:
             self.clock.reset()
-        status = dict(
-            quality=not flags,
-            modulation=not flags,
-            occupancy=not sp.clip and p.target_hz is not None,
-            frequency=False,
-            drift=False,
-        )
+        status = {
+            "quality": not flags,
+            "modulation": not flags,
+            "occupancy": not sp.clip and p.target_hz is not None,
+            "frequency": False,
+            "drift": False,
+        }
         if ref["state"] != "calibrated" and ref["state"] not in flags:
             flags.append(ref["state"])
         fit = corrected = sd = drift = drift_sd = jump = None
@@ -301,36 +301,36 @@ class Analyzer:
             ambiguity.append("coincident sources cannot be excluded")
         if mod and mod != "CW":
             ambiguity.append("overlapping signals may mimic modulation")
-        out = dict(
-            ambiguity=ambiguity,
-            reference=ref,
-            flags=flags,
-            valid=status,
-            raw_hz=line.hz if line else None,
-            raw_sigma_hz=line.sigma if line else None,
-            corrected_hz=corrected,
-            sigma_hz=sd,
-            frequency_hz=center + fit.value if fit else None,
-            estimate=asdict(fit) if fit else None,
-            drift_hz_s=drift,
-            drift_sigma_hz_s=drift_sd,
-            level_change_hz=jump,
-            modulation=mod,
-            modulation_hz=mod_rate,
-            am_depth=depth,
-            occupied=(line is not None) if status["occupancy"] else None,
-            snr_db=snr,
-            noise_dbfs=db(sp.noise),
-            noise_bin_dbfs=db(sp.noise_bin),
-            threshold_dbfs=db(sp.threshold),
-            power_dbfs=power_db,
-            obw99_hz=obw if line else None,
-            clip_fraction=sp.clip,
-            image_dbc=image,
-            dc_dbfs=dc,
-            target_hz=target,
-            span_hz=radius,
-        )
+        out = {
+            "ambiguity": ambiguity,
+            "reference": ref,
+            "flags": flags,
+            "valid": status,
+            "raw_hz": line.hz if line else None,
+            "raw_sigma_hz": line.sigma if line else None,
+            "corrected_hz": corrected,
+            "sigma_hz": sd,
+            "frequency_hz": center + fit.value if fit else None,
+            "estimate": asdict(fit) if fit else None,
+            "drift_hz_s": drift,
+            "drift_sigma_hz_s": drift_sd,
+            "level_change_hz": jump,
+            "modulation": mod,
+            "modulation_hz": mod_rate,
+            "am_depth": depth,
+            "occupied": (line is not None) if status["occupancy"] else None,
+            "snr_db": snr,
+            "noise_dbfs": db(sp.noise),
+            "noise_bin_dbfs": db(sp.noise_bin),
+            "threshold_dbfs": db(sp.threshold),
+            "power_dbfs": power_db,
+            "obw99_hz": obw if line else None,
+            "clip_fraction": sp.clip,
+            "image_dbc": image,
+            "dc_dbfs": dc,
+            "target_hz": target,
+            "span_hz": radius,
+        }
         if trace_bins:
             out["spectrum"] = sp.trace(trace_bins)
         return out
@@ -360,16 +360,16 @@ def frames(rec: Recording, *, trace_bins=0):
             changes.append("calibration")
         if changes:
             analyzer.reset(cert=cert, start=epoch)
-        frame = dict(
-            index=i,
-            sample=start,
-            stream_sample=clock,
-            samples=stop - start,
-            time_s=(clock - origin) / rec.rate,
-            center_hz=seg.center,
-            missing_before=missing,
-            events=changes,
-        )
+        frame = {
+            "index": i,
+            "sample": start,
+            "stream_sample": clock,
+            "samples": stop - start,
+            "time_s": (clock - origin) / rec.rate,
+            "center_hz": seg.center,
+            "missing_before": missing,
+            "events": changes,
+        }
         reason = None
         if stop - start != p.frame_size:
             reason = "partial frame"
@@ -450,17 +450,18 @@ def analyze(rec: Recording, *, trace_bins=0, limit=10000, first=0, count=None):
         new = f["reference"]["state"]
         if new != state or f["events"]:
             changes.append(
-                dict(
-                    time_s=f["time_s"],
-                    sample=f["sample"],
-                    frame=f["index"],
-                    state=new,
-                    events=f["events"],
-                )
+                {
+                    "time_s": f["time_s"],
+                    "sample": f["sample"],
+                    "frame": f["index"],
+                    "state": new,
+                    "events": f["events"],
+                }
             )
         state = new
-    from hashlib import sha256
     import json
+    from hashlib import sha256
+
     from . import __version__
 
     stored = sum(r["samples"] for r in rows)
@@ -471,28 +472,28 @@ def analyze(rec: Recording, *, trace_bins=0, limit=10000, first=0, count=None):
         allow_nan=False,
         separators=(",", ":"),
     ).encode()
-    return dict(
-        schema="quartzlab/1",
-        sha512=rec.checksum,
-        configuration_sha256=sha256(identity).hexdigest(),
-        version=__version__,
-        first_frame=first,
-        file_time_s=rows[0]["file_time_s"],
-        file_samples=len(rec.samples),
-        encoding=rec.encoding,
-        rate_hz=rec.rate,
-        samples=stored,
-        plan=asdict(plan),
-        duration_s=total / rec.rate,
-        missing_samples=missing,
-        valid_counts=dict(valid),
-        occupancy=dict(
-            busy=busy,
-            observed=observed,
-            unknown=unknown + missing,
-            fraction=busy / observed if observed else None,
-            bounds=[busy / total, (busy + unknown + missing) / total],
-        ),
-        history=changes,
-        frames=rows,
-    )
+    return {
+        "schema": "quartzlab/1",
+        "sha512": rec.checksum,
+        "configuration_sha256": sha256(identity).hexdigest(),
+        "version": __version__,
+        "first_frame": first,
+        "file_time_s": rows[0]["file_time_s"],
+        "file_samples": len(rec.samples),
+        "encoding": rec.encoding,
+        "rate_hz": rec.rate,
+        "samples": stored,
+        "plan": asdict(plan),
+        "duration_s": total / rec.rate,
+        "missing_samples": missing,
+        "valid_counts": dict(valid),
+        "occupancy": {
+            "busy": busy,
+            "observed": observed,
+            "unknown": unknown + missing,
+            "fraction": busy / observed if observed else None,
+            "bounds": [busy / total, (busy + unknown + missing) / total],
+        },
+        "history": changes,
+        "frames": rows,
+    }

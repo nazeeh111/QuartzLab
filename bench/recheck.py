@@ -1,11 +1,11 @@
 """Post-evaluation checks. Use the same arrays, frozen methods and decision thresholds."""
 
 import argparse
-from collections import Counter
 import hashlib
 import json
-from pathlib import Path
 import tempfile
+from collections import Counter
+from pathlib import Path
 
 import numpy as np
 

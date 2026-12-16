@@ -1,10 +1,10 @@
-from pathlib import Path
 import json
 import re
+
 import pytest
 
-from quartzlab.server import standalone
 from quartzlab.cli import main
+from quartzlab.server import standalone
 
 
 def test_interactive_document_is_self_contained(tmp_path):

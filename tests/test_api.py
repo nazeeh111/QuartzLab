@@ -1,6 +1,6 @@
-from http.client import HTTPConnection
 import json
 import threading
+from http.client import HTTPConnection
 
 from quartzlab.recording import load
 from quartzlab.server import server

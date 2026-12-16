@@ -1,5 +1,6 @@
 import numpy as np
 import pytest
+
 from quartzlab import CoherentPilot
 from quartzlab.dsp import pilot_reading
 

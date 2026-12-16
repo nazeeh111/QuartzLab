@@ -4,7 +4,6 @@ import numpy as np
 
 from .recording import write_bundle
 
-
 KINDS = (
     "drift",
     "cw",
@@ -34,14 +33,14 @@ def demo(directory, seed=712, kind="drift"):
     samples, truth = [], []
     captures = [{"core:sample_start": 0, "core:frequency": center, "core:global_index": 0}]
     pilot = [-2048.0, 2560.0]
-    certificate = dict(
-        pilots_hz=pilot,
-        center_hz=center,
-        limit_hz=4.0,
-        common_sigma_hz=0.015,
-        max_age_s=25.0,
-        scale_limit_ppm=150,
-    )
+    certificate = {
+        "pilots_hz": pilot,
+        "center_hz": center,
+        "limit_hz": 4.0,
+        "common_sigma_hz": 0.015,
+        "max_age_s": 25.0,
+        "scale_limit_ppm": 150,
+    }
     cal = [dict(certificate, at=0, baseline_hz=0.0)]
     if kind == "drift":
         cal.append(dict(certificate, at=48 * size, baseline_hz=6.0))
