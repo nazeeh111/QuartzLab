@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quartzlab"
+version = "0.1.0"
+description = "Receive-only RF metrology and deterministic SigMF replay"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE.md"]
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+rtl = ["pyrtlsdr>=0.3"]
+test = ["pytest>=8", "sigmf>=1.2"]
+
+[project.urls]
+Source = "https://github.com/nazeeh111/QuartzLab"
+
+[project.scripts]
+quartzlab = "quartzlab.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quartzlab"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "bench", "docs", "LICENSE", "NOTICE.md", "README.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
