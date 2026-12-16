@@ -150,3 +150,45 @@ present when its validity flag is false. Treat validity as authoritative.
 The generated HTML embeds the analysis and static assets for use offline.
 It includes detailed spectra and timing for the selected controlled
 experiment. Review it before sharing.
+
+### Sections and repeatability
+
+Use `--first 500 --count 200` with replay, serve or html to open up to 200
+frames beginning at file frame 500. Earlier samples warm the estimator
+without retaining a report for them. Integrating from the beginning costs
+time proportional to the first frame. Each selected frame has file_frame
+and file_time_s as well as local index and time_s. Sample coordinates
+remain the original file and stream positions. A gap before the first
+selected frame is reported separately as gap_before_view. View counts
+and elapsed bounds exclude that preceding gap. The configuration SHA-256
+covers the normalized analysis plan, sample rate and capture coordinates.
+Changing the channel with replay --target-hz revokes the old certificates.
+
+### Controlled RTL-SDR adapter
+
+Install librtlsdr separately using the platform's driver instructions and
+the optional Python binding with `python -m pip install '.[rtl]'`.
+Run `quartzlab monitor --help` for the finite experiment controls.
+Device access requires `--authorized-controlled` and the lab's center in
+Hz. Each run sets the requested rate and tuning, optionally fixed gain,
+and checks frequency and rate readback. An adapter can accept a gain
+different from the requested setting. Independently confirm it before
+using results. There is no transmit path. Run only on an approved,
+controlled fixture following the [lab protocol](calibration.md).
+
+By default an occupied block has at least one significant peak in the
+whole span outside the five DC bins. Set --target-hz and optionally
+--span-hz for the fixed channel test, mean carrier SNR in dB and counts
+of usable modulation indications. The only output is a finite aggregate.
+The producer copies accepted blocks into a bounded queue. On overflow
+the newest block is discarded and the sample counter still advances.
+The report includes the high-water mark, dropped blocks and samples,
+invalid and clipped blocks, occupancy among observed blocks and bounds
+including all software-side loss. Hardware losses are unknown because
+the synchronous driver interface has no continuity counter here.
+Frequency and drift are never certified on this path.
+
+In Python, SampleQueue.close wakes a waiting consumer. Drain until take
+returns None, then call restart to begin a new generation and reset all
+counters. An incomplete device read closes the device and returns an error.
+Use a fresh run after a driver failure. No raw samples are written.

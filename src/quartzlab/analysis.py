@@ -403,16 +403,42 @@ def frames(rec: Recording, *, trace_bins=0):
         yield frame
 
 
-def analyze(rec: Recording, *, trace_bins=0, limit=10000):
+def section(rec, *, first=0, count=None, trace_bins=0):
+    """Keep causal history through a seek. Expose file and local coordinates."""
+    from itertools import islice
+
+    index(first)
+    if count is not None and index(count) == 0:
+        raise ValueError("frame count must be positive")
+    stop = first + count if count is not None else None
+    base = None
+    for i, row in enumerate(islice(frames(rec, trace_bins=trace_bins), first, stop)):
+        if i == 0:
+            base = row["stream_sample"]
+            # Loss before the start of this view is outside its denominator.
+            row["gap_before_view"] = row["missing_before"]
+            row["missing_before"] = 0
+        row["file_frame"] = row["index"]
+        row["file_time_s"] = row["time_s"]
+        row["index"] = i
+        row["time_s"] = (row["stream_sample"] - base) / rec.rate
+        yield row
+    if base is None:
+        raise ValueError("first frame outside recording")
+
+
+def analyze(rec: Recording, *, trace_bins=0, limit=10000, first=0, count=None):
     """Materialize a bounded replay. Use frames() to stream long experiments."""
     plan = Plan.parse(rec)
     rows, changes = [], []
     valid = Counter(dict.fromkeys(["frequency", "drift", "quality", "modulation", "occupancy"], 0))
     missing = unknown = busy = observed = 0
     state = None
-    for f in frames(rec, trace_bins=trace_bins):
+    for f in section(rec, trace_bins=trace_bins, first=first, count=count):
         if len(rows) >= limit:
-            raise ValueError(f"more than {limit} frames, use streaming replay")
+            raise ValueError(
+                f"more than {limit} frames, select --count {limit} or use replay --jsonl"
+            )
         rows.append(f)
         valid.update(k for k, v in f["valid"].items() if v)
         missing += f["missing_before"]
@@ -433,13 +459,29 @@ def analyze(rec: Recording, *, trace_bins=0, limit=10000):
                 )
             )
         state = new
-    total = len(rec.samples) + missing
+    from hashlib import sha256
+    import json
+    from . import __version__
+
+    stored = sum(r["samples"] for r in rows)
+    total = stored + missing
+    identity = json.dumps(
+        [asdict(plan), rec.rate, [asdict(seg) for seg in rec.segments]],
+        sort_keys=True,
+        allow_nan=False,
+        separators=(",", ":"),
+    ).encode()
     return dict(
         schema="quartzlab/1",
         sha512=rec.checksum,
+        configuration_sha256=sha256(identity).hexdigest(),
+        version=__version__,
+        first_frame=first,
+        file_time_s=rows[0]["file_time_s"],
+        file_samples=len(rec.samples),
         encoding=rec.encoding,
         rate_hz=rec.rate,
-        samples=len(rec.samples),
+        samples=stored,
         plan=asdict(plan),
         duration_s=total / rec.rate,
         missing_samples=missing,

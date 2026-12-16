@@ -1,0 +1,29 @@
+name: Attach verified v0.1.0 numerical archive
+on: workflow_dispatch
+# The owner can attach only the immutable archive of the original experiment
+# to the unpublished v0.1.0 draft at the selected main commit. No checkout,
+# external actions, inputs or tag edits. Existing assets are never replaced.
+permissions: {}
+jobs:
+  archive:
+    if: github.repository == 'nazeeh111/QuartzLab' && github.ref == 'refs/heads/main' && github.actor == 'nazeeh111'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Verify archive and draft before attaching
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: nazeeh111/QuartzLab
+        run: |
+          set -euo pipefail
+          asset=QuartzLab-0.1.0-trials.zip
+          gh api repos/nazeeh111/QuartzLab/actions/artifacts/16982769724/zip > "$asset"
+          echo "b9653d0456a45e0557e605c48571d6fec96b585645925ccf6f79bd2953bff1c6  $asset" | sha256sum -c -
+          unzip -tq "$asset"
+          test "$(unzip -p "$asset" results.json | sha256sum | cut -d' ' -f1)" = 54de913f65557f76d77a0185d7cf796f10837854d71305a9ae1e6311c762a86b
+          gh release view v0.1.0 --json isDraft,targetCommitish,tagName,assets > draft.json
+          jq -e --arg sha "$GITHUB_SHA" --arg file "$asset" '.isDraft and (.targetCommitish == $sha) and (.tagName == "v0.1.0") and ([.assets[].name] | index($file) == null)' draft.json
+          gh release upload v0.1.0 "$asset"

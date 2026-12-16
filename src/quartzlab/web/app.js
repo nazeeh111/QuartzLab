@@ -243,7 +243,7 @@ function setup() {
     }
   });
   let first = 0;
-  if (run.source === "Synthetic experiment") {
+  if (!run.first_frame && run.source === "Synthetic experiment") {
     const drift = rows.findIndex((f) => f.reference.state === "receiver drift");
     first = Math.max(0, drift - 1);
   }
@@ -282,6 +282,8 @@ function select(index, pause = true) {
     unit(run.rate_hz, "S/s", Number.isInteger(run.rate_hz) ? 0 : 2) +
     " · " +
     unit(run.rate_hz / run.plan.frame_size, "Hz/bin", 2);
+  if (run.first_frame)
+    $("context").textContent += " · View starts at " + sec(run.file_time_s);
   const moment = events.filter((e) => e.i <= idx).at(-1);
   for (let e of events)
     e.button.setAttribute("aria-current", String(e === moment));
@@ -724,6 +726,8 @@ function draw() {
 function exportCSV() {
   const keys = [
     "index",
+    "file_frame",
+    "file_time_s",
     "sample",
     "time_s",
     "samples",
@@ -843,6 +847,8 @@ function modal(type) {
       );
     make("h3", "Data SHA-512", body);
     make("p", run.sha512, body);
+    make("h3", "Configuration SHA-256", body);
+    make("p", run.configuration_sha256, body);
   } else {
     title.textContent = "Frame " + idx + " · " + sec(f.time_s);
     make(
@@ -851,6 +857,8 @@ function modal(type) {
       body,
     );
     add([
+      ["File frame", format(f.file_frame)],
+      ["File time", sec(f.file_time_s)],
       ["File sample", format(f.sample)],
       ["Stream sample", format(f.stream_sample)],
       ["Samples", format(f.samples)],

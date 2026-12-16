@@ -7,7 +7,7 @@ import json
 import sys
 
 from . import __version__
-from .analysis import analyze, frames
+from .analysis import analyze, section
 from .recording import dump, load
 from .synthetic import KINDS, demo
 
@@ -23,6 +23,10 @@ def render(report, selected, *, charts=True):
         f"{report['missing_samples']:,} missing    {len(rows)} frames",
         "Valid   " + "   ".join(f"{k} {v}" for k, v in report["valid_counts"].items()),
     ]
+    if report["first_frame"]:
+        text.append(
+            f"View starts at file frame {report['first_frame']}, {report['file_time_s']:.3f} s. Times below are relative."
+        )
     for h in report["history"]:
         events = ", ".join(h["events"])
         text.append(f"{h['time_s']:9.3f} s   #{h['frame']:<5} {h['state']}  {events}".rstrip())
@@ -119,6 +123,14 @@ def parser():
     page = sub.add_parser("html", help="save an interactive replay for offline use")
     page.add_argument("output", help="new HTML file")
     page.add_argument("path", nargs="?", help="optional SigMF or bundle path")
+    for command in (r, view, page):
+        command.add_argument(
+            "--first",
+            type=int,
+            default=0,
+            help="start at file frame N, preserving integration history",
+        )
+        command.add_argument("--count", type=int, help="limit output to this many frames")
     return p
 
 
@@ -130,22 +142,27 @@ def main(argv=None):
             print(demo(a.directory, a.seed, a.kind))
         elif a.command == "replay":
             rec = load(a.path)
-            if a.target_hz is not None:
+            if a.target_hz is not None and a.target_hz != rec.plan.get("target_hz"):
+                if rec.plan.get("calibrations"):
+                    print("Channel changed. Prior certificates do not apply.", file=sys.stderr)
+                    rec.plan["calibrations"] = []
                 rec.plan["target_hz"] = a.target_hz
             if a.jsonl:
-                for row in frames(rec):
+                for row in section(rec, first=a.first, count=a.count):
                     print(json.dumps(row, sort_keys=True, allow_nan=False))
             else:
-                result = analyze(rec, trace_bins=0 if a.json or a.no_chart else 72)
+                result = analyze(
+                    rec, first=a.first, count=a.count, trace_bins=0 if a.json or a.no_chart else 72
+                )
                 print(dump(result) if a.json else render(result, a.frame, charts=not a.no_chart))
         elif a.command == "html":
             from .server import standalone
 
-            print(standalone(a.output, a.path))
+            print(standalone(a.output, a.path, first=a.first, count=a.count))
         elif a.command == "serve":
             from .server import serve
 
-            serve(a.path, a.port)
+            serve(a.path, a.port, first=a.first, count=a.count)
         elif a.command == "monitor":
             from .receiver import monitor
 

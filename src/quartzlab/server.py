@@ -25,11 +25,11 @@ ASSETS = {
 }
 
 
-def server(recording, port=0, *, synthetic=False):
+def server(recording, port=0, *, synthetic=False, first=0, count=None):
     """Analyze a controlled recording once. Bind to IPv4 loopback only."""
     if not 0 <= port <= 65535:
         raise ValueError("port must be 0..65535")
-    result = analyze(recording, trace_bins=1024, limit=2048)
+    result = analyze(recording, trace_bins=1024, limit=2048, first=first, count=count)
     result["source"] = (
         "Synthetic experiment"
         if synthetic or recording.plan.get("origin") == "synthetic"
@@ -95,7 +95,7 @@ def server(recording, port=0, *, synthetic=False):
     return HTTPServer(("127.0.0.1", port), Handler)
 
 
-def serve(path=None, port=0):
+def serve(path=None, port=0, *, first=0, count=None):
     import tempfile
     from pathlib import Path
     from .recording import load
@@ -103,7 +103,7 @@ def serve(path=None, port=0):
 
     with tempfile.TemporaryDirectory(prefix="quartzlab-") as directory:
         data = load(path if path else demo(Path(directory) / "demo"))
-        with server(data, port, synthetic=path is None) as http:
+        with server(data, port, synthetic=path is None, first=first, count=count) as http:
             print(f"http://127.0.0.1:{http.server_port}/", flush=True)
             try:
                 http.serve_forever()
@@ -111,10 +111,11 @@ def serve(path=None, port=0):
                 pass
 
 
-def standalone(output, path=None):
+def standalone(output, path=None, *, first=0, count=None):
     """Write a new self-contained replay. Data is inert JSON, never executable source."""
     import base64
     import html
+    from importlib import metadata
     import tempfile
     from pathlib import Path
     from .recording import load
@@ -128,7 +129,7 @@ def standalone(output, path=None):
 
     with tempfile.TemporaryDirectory(prefix="quartzlab-") as directory:
         data = load(path if path else demo(Path(directory) / "demo"))
-        report = analyze(data, trace_bins=1024, limit=2048)
+        report = analyze(data, trace_bins=1024, limit=2048, first=first, count=count)
         report["source"] = (
             "Synthetic experiment"
             if path is None or data.plan.get("origin") == "synthetic"
@@ -151,6 +152,15 @@ def standalone(output, path=None):
     web = web.replace("/mark.svg", inline("mark.svg", "image/svg+xml"))
     script = asset("app.js").read_text(encoding="utf-8")
     license_text = html.escape(asset("OFL.txt").read_text(encoding="utf-8"))
+    # Retain the complete GPL in the portable distribution as well.
+    bundled = Path(__file__).resolve().parents[2] / "LICENSE"
+    if Path(__file__).resolve().parent.parent.name == "src" and bundled.is_file():
+        gpl = bundled.read_text(encoding="utf-8")
+    else:
+        dist = metadata.distribution("quartzlab")
+        license_path = next(f for f in dist.files if str(f).endswith(".dist-info/licenses/LICENSE"))
+        gpl = dist.locate_file(license_path).read_text(encoding="utf-8")
+    license_text += "\n\n" + html.escape(gpl)
     payload = encode(report).decode().replace("<", "\\u003c")
     body = (
         "<div hidden>QuartzLab GPL-3.0-or-later · https://github.com/nazeeh111/QuartzLab"

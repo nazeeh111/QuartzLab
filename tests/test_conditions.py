@@ -143,3 +143,37 @@ def test_arbitrary_capture_truncation_and_reference_switch(tmp_path):
     assert out["frames"][4]["estimate"]["valid"] == 1
     assert out["frames"][7]["estimate"]["sigma"] >= 0.5
     assert sum(f["samples"] for f in out["frames"]) == len(r.samples)
+
+
+def test_seek_warms_history_without_changing_sample_coordinates(tmp_path):
+    rec = load(demo(tmp_path / "sub"))
+    all_rows = analyze(rec)
+    sub = analyze(rec, first=30, count=45)
+    assert len(sub["frames"]) == 45 and sub["missing_samples"] == 2048
+    assert sub["file_time_s"] == 3.75 and sub["duration_s"] == 5.875
+    assert sub["frames"][0]["estimate"]["valid"] == 24
+    for i, row in enumerate(sub["frames"]):
+        full = all_rows["frames"][30 + i]
+        assert row["estimate"] == full["estimate"]
+        assert row["sample"] == full["sample"]
+        assert row["index"] == i and row["file_frame"] == 30 + i
+        assert row["file_time_s"] == full["time_s"]
+        assert row["time_s"] == full["time_s"] - 3.75
+    after = analyze(rec, first=72, count=1)
+    assert after["duration_s"] == 0.125 and after["missing_samples"] == 0
+    assert after["frames"][0]["gap_before_view"] == 2048
+    assert sub["configuration_sha256"] == after["configuration_sha256"]
+    with pytest.raises(ValueError):
+        analyze(rec, count=0)
+    with pytest.raises(ValueError):
+        analyze(rec, first=200)
+
+
+def test_channel_override_revokes_certificate(tmp_path, capsys):
+    from quartzlab.cli import main
+
+    path = demo(tmp_path / "channel")
+    assert main(["replay", str(path), "--target-hz", "1032", "--count", "1", "--jsonl"]) == 0
+    captured = capsys.readouterr()
+    assert "certificates" in captured.err
+    assert json.loads(captured.out)["frequency_hz"] is None

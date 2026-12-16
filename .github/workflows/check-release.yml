@@ -1,0 +1,62 @@
+name: Verify release files
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Build the packages or check their published copies
+        type: choice
+        options: [build, published]
+        default: build
+permissions:
+  actions: read
+  contents: read
+jobs:
+  files:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare a fresh environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/clean"
+          source "$RUNNER_TEMP/clean/bin/activate"
+          python -m pip install build numpy==2.3.5 'sigmf>=1.2'
+          echo "$RUNNER_TEMP/clean/bin" >> "$GITHUB_PATH"
+      - name: Build distributions and editable experiments
+        if: inputs.mode == 'build'
+        run: |
+          python -m build
+          python -m pip install --no-deps --no-index dist/*.whl
+          python scripts/package.py work/release
+      - name: Check the pinned trial archive
+        if: inputs.mode == 'build'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16982769724/zip" > work/release/QuartzLab-0.1.0-trials.zip
+      - name: Download the published release
+        if: inputs.mode == 'published'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/v0.1.0 --jq .sha)" = "$GITHUB_SHA"
+          gh release download v0.1.0 --dir work/release
+          python -m pip install --no-deps --no-index work/release/*.whl
+      - name: Verify every file, install and replay
+        run: |
+          (cd work/release && sha256sum -c SHA256SUMS)
+          python scripts/check_release.py work/release "$GITHUB_SHA"
+          unzip -q work/release/QuartzLab-0.1.0-trials.zip -d work/trials
+          python -m bench.verify work/trials
+          mkdir work/rebuilt
+          python -m pip wheel --no-deps --wheel-dir work/rebuilt work/release/*.tar.gz
+          unzip -q work/release/QuartzLab-0.1.0-replays.zip -d work/bundles
+          node --version
+          npm install --prefix "$RUNNER_TEMP/browser" --no-fund --no-audit --ignore-scripts playwright@1.56.1
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node tests/browser.cjs work/release/QuartzLab-0.1.0-replay.html
+          python -m pip install --force-reinstall --no-index --no-deps work/rebuilt/*.whl
+          quartzlab replay work/bundles/drift --frame 32 --no-chart
