@@ -18,3 +18,7 @@ NumPy (BSD-3-Clause) is installed separately. Optional pyrtlsdr (GPL),
 librtlsdr (GPL), SigMF Python (LGPL), GNU Radio (GPL) and the Monas
 comparison remain separate dependencies with their own terms.
 No driver, device firmware, captures from people or vendor binaries ship here.
+
+The unmodified [DM Sans variable font](https://github.com/google/fonts/tree/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/dmsans)
+© 2014 The DM Sans Project Authors is bundled under the SIL Open Font License 1.1.
+Its license is in [OFL.txt](src/quartzlab/web/OFL.txt).

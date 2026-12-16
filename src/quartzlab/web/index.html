@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>QuartzLab · Spectrum replay</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <div id="shell">
+      <aside>
+        <div class="brand">
+          <img src="/mark.svg" width="32" height="32" alt="" />QuartzLab
+        </div>
+        <div class="mobile">
+          <select id="jump" aria-label="Jump to event">
+            <option>Events</option>
+          </select>
+        </div>
+        <div class="rail">
+          <div class="source">
+            <strong id="source">Opening recording</strong
+            ><span id="duration"></span>
+          </div>
+          <h2>Event log</h2>
+          <nav aria-label="Replay events" id="events"></nav>
+          <div class="foot">
+            <button id="details">Recording details</button>
+            <button id="keys">Keyboard shortcuts</button>
+            <small>QuartzLab 0.1.0 · Receive only</small>
+          </div>
+        </div>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <h1>Spectrum replay</h1>
+            <p id="context">Reading signal metadata…</p>
+          </div>
+          <div class="actions">
+            <button id="info" class="mobile">Details</button>
+            <button id="export" disabled>
+              <svg viewBox="0 0 20 20">
+                <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" /></svg
+              >Export
+            </button>
+          </div>
+        </header>
+        <div id="problem" hidden role="alert"></div>
+        <div id="work" hidden>
+          <section class="transport" aria-label="Playback">
+            <div class="buttons">
+              <button
+                id="prev"
+                aria-label="Previous frame"
+                title="Previous frame (left arrow)"
+              >
+                <svg viewBox="0 0 20 20">
+                  <path d="M5 4v12m10-12L7 10l8 6Z" />
+                </svg>
+              </button>
+              <button id="play" aria-label="Play" title="Play or pause (space)">
+                <svg viewBox="0 0 20 20">
+                  <path id="playPath" d="M5 3l11 7-11 7Z" />
+                </svg>
+              </button>
+              <button
+                id="next"
+                aria-label="Next frame"
+                title="Next frame (right arrow)"
+              >
+                <svg viewBox="0 0 20 20">
+                  <path d="M15 4v12M5 4l8 6-8 6Z" />
+                </svg>
+              </button>
+            </div>
+            <span class="position"
+              ><strong id="time"></strong> <span id="total"></span
+            ></span>
+            <input type="range" id="seek" min="0" step="1" aria-label="Frame" />
+            <span id="index"></span>
+            <select id="speed" aria-label="Playback speed">
+              <option value=".25">0.25×</option>
+              <option value=".5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+          </section>
+          <div class="desk">
+            <div class="charts">
+              <section class="graph">
+                <div class="plotTitle">
+                  <h2>Spectrum <small>dBFS</small></h2>
+                  <div class="actions">
+                    <select aria-label="Spectrum mode" id="mode">
+                      <option value="1">Current frame</option>
+                      <option value="4">Mean of up to 4</option>
+                      <option value="16">Mean of up to 16</option>
+                      <option value="hold">Peak hold</option>
+                    </select>
+                    <select aria-label="Frequency span" id="zoom">
+                      <option value="1">Full span</option>
+                      <option value="2">2× zoom</option>
+                      <option value="4">4× zoom</option>
+                      <option value="8">8× zoom</option>
+                      <option value="16">16× zoom</option>
+                    </select>
+                  </div>
+                </div>
+                <canvas
+                  id="spectrum"
+                  aria-label="Spectrum. Click for up to two markers"
+                  role="img"
+                ></canvas>
+                <div class="readout">
+                  <span id="cursor" aria-live="polite"
+                    >Select two points to compare</span
+                  ><button id="clear" class="link" disabled>Clear</button>
+                </div>
+                <div class="plotTitle waterTitle">
+                  <h2>Waterfall <small>seconds</small></h2>
+                  <span class="scale"
+                    ><span id="floor"></span
+                    ><canvas id="scale" width="96" height="8"></canvas
+                    ><span id="ceiling"></span
+                  ></span>
+                </div>
+                <canvas
+                  id="waterfall"
+                  aria-label="Waterfall, oldest at top. Select a row to seek"
+                  role="img"
+                ></canvas>
+                <div class="axisText">Frequency offset from center (Hz)</div>
+              </section>
+              <section class="graph correction">
+                <div class="plotTitle">
+                  <h2>Receiver error <small>Hz</small></h2>
+                  <span id="rangeLegend">Shading marks the valid range</span>
+                </div>
+                <canvas
+                  id="clock"
+                  role="img"
+                  aria-label="Reference correction and calibration limits over elapsed time"
+                ></canvas>
+              </section>
+            </div>
+            <section class="inspector">
+              <div class="plotTitle">
+                <h2>Measurements</h2>
+                <span class="tag" id="status"></span>
+              </div>
+              <div class="focus">
+                <span>Calibrated frequency</span>
+                <strong id="frequency"></strong>
+                <p id="uncertainty"></p>
+              </div>
+              <dl id="metrics"></dl>
+              <h2>Calibration</h2>
+              <dl id="reference"></dl>
+              <button id="more" class="plain">Inspect frame</button>
+            </section>
+          </div>
+          <section class="summary">
+            <div class="plotTitle">
+              <h2>Valid frames</h2>
+              <span id="nframes"></span>
+            </div>
+            <div id="counts"></div>
+            <p id="coverage"></p>
+          </section>
+        </div>
+      </main>
+    </div>
+    <dialog id="dialog">
+      <div class="plotTitle">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="Close dialog">
+          <svg viewBox="0 0 20 20"><path d="m5 5 10 10M5 15 15 5" /></svg>
+        </button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+  </body>
+</html>

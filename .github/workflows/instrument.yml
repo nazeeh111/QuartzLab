@@ -1,0 +1,62 @@
+name: Check install and replay
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  instrument:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build and install the wheel
+        run: |
+          python3 -m venv "$RUNNER_TEMP/test"
+          source "$RUNNER_TEMP/test/bin/activate"
+          python -m pip install build
+          python -m build
+          python -m pip install dist/*.whl 'pytest>=8' 'sigmf>=1.2'
+          python -m pytest -q
+          echo "$RUNNER_TEMP/test/bin" >> "$GITHUB_PATH"
+      - name: Exercise installed CLI, API and interactive replay
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --no-fund --no-audit --ignore-scripts playwright@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          mkdir -p work/screens
+          cd "$RUNNER_TEMP"
+          quartzlab --version
+          quartzlab demo controlled
+          quartzlab replay controlled --frame 32 --no-chart
+          quartzlab replay controlled --frame 48 --no-chart
+          quartzlab html demo.html
+          quartzlab serve --port 0 > address.txt &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for attempt in {1..45}; do
+            if grep -q '^http://127.0.0.1:' address.txt; then break; fi
+            sleep 1
+          done
+          address="$(head -1 address.txt)"
+          test -n "$address"
+          curl --fail --silent "$address"v1/summary > summary.json
+          python -c 'import json; d=json.load(open("summary.json")); assert d["valid_counts"]["frequency"]==80'
+          node "$GITHUB_WORKSPACE/tests/browser.cjs" "$address" "$GITHUB_WORKSPACE/work/screens"
+          node "$GITHUB_WORKSPACE/tests/browser.cjs" demo.html offline-images
+      - name: Show synthetic replay for visual review
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import base64, pathlib, textwrap
+          for image in sorted(pathlib.Path("work/screens").glob("*.png")):
+              print("QZ-BEGIN",image.name)
+              for chunk in textwrap.wrap(base64.b64encode(image.read_bytes()).decode(),width=4000):
+                  print(chunk)
+              print("QZ-END",image.name)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: replay-screens
+          path: work/screens/
+          if-no-files-found: warn

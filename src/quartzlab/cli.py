@@ -109,6 +109,12 @@ def parser():
     m.add_argument("--rate-hz", type=float, default=2048000)
     m.add_argument("--blocks", type=int, default=64)
     m.add_argument("--capacity", type=int, default=8)
+    view = sub.add_parser("serve", help="open a read-only loopback API and instrument")
+    view.add_argument("path", nargs="?", help="SigMF path or bundle, default synthetic example")
+    view.add_argument("--port", type=int, default=0, help="0 selects a free port")
+    page = sub.add_parser("html", help="save an interactive replay for offline use")
+    page.add_argument("output", help="new HTML file")
+    page.add_argument("path", nargs="?", help="optional SigMF or bundle path")
     return p
 
 
@@ -128,6 +134,14 @@ def main(argv=None):
             else:
                 result = analyze(rec, trace_bins=0 if a.json or a.no_chart else 72)
                 print(dump(result) if a.json else render(result, a.frame, charts=not a.no_chart))
+        elif a.command == "html":
+            from .server import standalone
+
+            print(standalone(a.output, a.path))
+        elif a.command == "serve":
+            from .server import serve
+
+            serve(a.path, a.port)
         elif a.command == "monitor":
             from .receiver import monitor
 
