@@ -1,4 +1,4 @@
-import http.client
+from http.client import HTTPConnection
 import json
 import threading
 
@@ -17,7 +17,7 @@ def test_read_only_api(tmp_path):
         thread.start()
 
         def get(path, status=200, headers=None, method="GET"):
-            connection = http.client.HTTPConnection(*http.server_address, timeout=5)
+            connection = HTTPConnection(*http.server_address, timeout=5)
             connection.request(method, path, headers=headers or {})
             response = connection.getresponse()
             assert response.status == status
